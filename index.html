@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<script>
+try {
+  const prefs = localStorage
+  if (prefs.getItem('esp.lab.theme') === '"light"') document.documentElement.dataset.theme='light'
+  if (prefs.getItem('esp.lab.still') === 'true') document.documentElement.dataset.still='true'
+} catch {}
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32 Lab · 互动实验室</title>
+<meta name="description" content="从 ESP32 芯片选型、开发板排针到实际接线和烧录。交互引脚查询、中文项目教程、采购预算与示例程序。">
+<link rel="icon" href="assets/mark.svg?v=9">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="signals.css">
+<link rel="stylesheet" href="experiments.css">
+<link rel="stylesheet" href="pin-view.css?v=9">
+<link rel="stylesheet" href="chip-detail.css?v=9">
+<link rel="stylesheet" href="workshop.css?v=9">
+<link rel="stylesheet" href="wire-view.css?v=9">
+<link rel="stylesheet" href="music-lab.css">
+<link rel="stylesheet" href="field-lab.css">
+<link rel="stylesheet" href="market.css?v=9">
+<link rel="stylesheet" href="graphite.css?v=8.1">
+<link rel="stylesheet" href="showcase.css?v=9">
+<link rel="stylesheet" href="cover-art.css?v=9">
+<link rel="stylesheet" href="tools-lab.css?v=9">
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><img src="assets/mark.svg?v=9" width="36" height="36" alt="">ESP32 Lab</a>
+<nav aria-label="主导航"><a href="#home">探索</a><a href="#chips">芯片图鉴</a><a href="#projects">实战项目</a><a href="#guide">入门指南</a><a href="#compare">选型对比</a></nav>
+<div class="tools"><button id="search" aria-label="全站搜索"></button><a href="#saved" id="saved" aria-label="我的实验室" title="我的实验室 · 收藏与进度"></a><button id="theme" aria-label="切换明暗主题"></button></div></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap"><span>ESP32 Lab　·　独立中文学习手册</span><a href="#guide/sources">资料来源与使用说明</a></div></footer>
+<dialog id="finder"><div class="query"><input placeholder="搜索芯片、项目、引脚或教程…" aria-label="搜索" id="q"><button data-act="close">Esc</button></div><div id="results"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="data/chips.js"></script><script src="data/pins.js"></script><script src="data/projects.js"></script><script src="data/labs.js"></script><script src="data/guide.js"></script>
+<script src="data/play.js"></script><script src="data/life.js"></script>
+<script src="data/field.js"></script><script src="data/home.js"></script>
+<script src="data/utility.js?v=9"></script><script src="data/recorder.js?v=9"></script><script src="data/instruments.js?v=9"></script>
+<script src="data/offers.js"></script><script src="data/market.js?v=9"></script>
+<script src="signals.js"></script><script src="experiments.js"></script>
+<script src="demo.js"></script><script src="studio.js"></script>
+<script src="board-parts.js?v=9"></script><script src="pin-guide.js"></script>
+<script src="board-model.js?v=9"></script><script src="pin-view.js?v=9"></script>
+<script src="component-guide.js"></script><script src="port-guide.js"></script>
+<script src="object-layer.js?v=9"></script><script src="chip-detail.js?v=9"></script>
+<script src="music-lab.js"></script><script src="field-lab.js"></script>
+<script src="workshop.js?v=9"></script><script src="tools-lab.js?v=9"></script><script src="playground.js?v=9"></script>
+<script src="wire-plans.js?v=9"></script><script src="wire-modules.js?v=9"></script>
+<script src="wire-scene.js?v=9"></script><script src="wire-view.js?v=9"></script>
+<script src="cover-art.js?v=9"></script>
+<script src="showcase.js?v=9"></script><script src="notebook.js?v=9"></script>
+<script src="app.js?v=9"></script>
+</body></html>

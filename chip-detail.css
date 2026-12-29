@@ -1,0 +1,251 @@
+.pinModes .openExplorer{display:flex;gap:6px;align-items:center;justify-content:center;padding:7px 10px;font-size:.9rem;font-weight:650;color:var(--signal);border-radius:7px;white-space:nowrap}
+.openExplorer:hover{background:var(--surface)}
+.inExplorer>header,.inExplorer>footer{display:none}
+body.inExplorer{overflow:hidden}
+.inExplorer #app{margin:0;padding:0;width:100%;height:100vh;height:100dvh;min-height:0}
+.chipExplorer{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;--muted:var(--body,#424c57);--plate:var(--surface);background:var(--paper);isolation:isolate}
+.chipExplorer [hidden]{display:none!important}
+.chipExplorer button,.chipExplorer a,.chipExplorer select{outline-offset:2px}
+.chipExplorer button:focus-visible,.chipExplorer a:focus-visible,.chipExplorer select:focus-visible{outline:2px solid var(--signal)}
+.explorerBar,.leaveDetail,.chooseBoard,.barLinks,.barLinks a,.barLinks button,.objectControls,.objectControls button,.browseBox,.browseBox label,.browseBox button,.partTitle,.partTitle span,.partTitle button,.objectDocs,.exploreFurther h3,.exploreFurther button,.chipStamp,.resultHint,#objectResults button{display:flex;align-items:center}
+.explorerBar{gap:14px;border-bottom:1px solid var(--line);padding:11px clamp(12px,2vw,30px);min-height:63px}
+.explorerBar h1{font-size:1.11rem;letter-spacing:0;white-space:nowrap}
+.leaveDetail{gap:12px;color:var(--sub)}
+.leaveDetail:hover,.barLinks a:hover{color:var(--signal)}
+.leaveDetail img{border-radius:9px;box-shadow:0 0 22px #ffcb4730}
+.chooseBoard{position:relative;color:var(--ink)}
+.chooseBoard select{border-radius:9px;padding:7px 33px 7px 13px;font-family:inherit;font-size:.9rem;font-weight:600;line-height:1.5;appearance:none;background:var(--surface);border:1px solid var(--line);cursor:pointer;max-width:38vw}
+.chooseBoard svg{position:absolute;right:10px;pointer-events:none}
+.barLinks{margin-left:auto;gap:22px;font-size:.9rem;font-weight:550}
+.barLinks a,.barLinks button{gap:7px}
+.barLinks a{color:var(--muted)}
+.barLinks button{border-radius:9px;padding:7px 14px;background:var(--yellow);color:#141a22;font-weight:650}
+.barLinks button:hover{background:#ffdd77}
+.explorerBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(355px,29vw,450px);min-width:0;min-height:0}
+.objectStage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-height:0;min-width:0;color:#e7eeef;background:#0b0e11;user-select:none}
+.objectStage .modelFrame{height:100%;min-height:0;background:radial-gradient(ellipse at center,#28393388,transparent 73%),radial-gradient(#47575077 .82px,transparent 1.07px) center / 19px 19px,#0b0e11}
+.objectStage .modelFrame:before{content:'';position:absolute;inset:0;box-shadow:inset 0 12px 52px #03060952;pointer-events:none}
+.layerRail,.layerRail button,.pointReadout,.planePicker,.assemblyNote b{display:flex;align-items:center}
+.layerRail{min-width:0;container:layerRail / inline-size;gap:10px;justify-content:space-between;font-size:13px;padding:8px 15px;border-bottom:1px solid #ffffff10;background:linear-gradient(100deg,#13181d,#101417)}
+.layerRail button{justify-content:center;gap:6px;padding:6px 10px;min-height:34px;color:#c6cfd2;border-radius:8px;white-space:nowrap;font-size:13px;line-height:1.32;font-weight:560}
+.layerRail button[data-do=explode]{color:#98ebd8;background:#19302e;border:1px solid #2c4d47;font-weight:620;letter-spacing:.01em}
+.layerRail button[data-do=explode]:hover,.layerRail button[data-do=explode][aria-pressed=true]{color:#081e19;background:#83ebd5;border-color:#83ebd5}
+.layerRail button[data-do=explode][aria-pressed=true]:hover{background:#a5f4e4}
+.chipExplorer .objectStage button:focus-visible{outline-color:#83ebd5}
+.pointReadout span{color:#b1babd}
+.pointReadout{min-width:0;gap:9px;color:#9ea9ae}
+.pointReadout i{flex:none;width:7px;height:7px;border-radius:50%;background:#ffcc59;box-shadow:0 0 0 4px #ffcc5914,0 0 11px #ffcc5944}
+.pointReadout strong{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e9edef;font-weight:580}
+.pointReadout span,.planePicker>span{white-space:nowrap}
+.objectStage:not(.isExploded) .planePicker,.objectStage:not(.isExploded) [data-do=explode] span:last-child,.objectStage.isExploded .pointReadout,.objectStage.isExploded [data-do=explode] span:first-of-type{display:none}
+.planePicker{gap:3px;min-width:0}
+.planePicker>span{color:#a6b0b4;margin-right:9px}
+.planePicker small{font:500 11px/1.2 ui-monospace,Consolas,monospace;color:#92a2a9}
+.planePicker button:hover{background:#212a2e;color:#fff}
+.planePicker button[aria-pressed=true]{background:#ffcc591c;color:#ffcf64}
+.planePicker button[aria-pressed=true] small{color:inherit}
+.assemblyNote{display:none;font-size:.85rem;line-height:1.7;color:var(--muted);margin:-2px 0 17px;padding:11px 14px;border-radius:11px;background:var(--surface)}
+.assemblyNote b{color:var(--signal);gap:7px;margin-bottom:4px;font-weight:600}
+.objectStage.isExploded+.explorerInfo .assemblyNote{display:block}
+@container layerRail (max-width:590px){
+ .planePicker>span{display:none}
+ .planePicker button{padding-inline:7px}
+}
+@container layerRail (max-width:440px){
+ .planePicker small{display:none}
+ .planePicker button{padding-inline:6px}
+ .layerRail button[data-do=explode]{padding-inline:8px}
+}
+@container layerRail (max-width:335px){
+ .layerRail button{font-size:12px;padding-inline:5px}
+ .layerRail button[data-do=explode] svg{display:none}
+ .planePicker{gap:0}
+}
+@media(max-width:820px) and (orientation:portrait),(max-width:680px),(max-height:540px){
+ .layerRail{padding:5px 9px;gap:4px}
+}
+.objectStage canvas{outline-offset:-4px}
+.objectStage .modelLabels{overflow:hidden;z-index:2}
+.chipStamp{font-size:.86rem;line-height:1.3;color:var(--sub);font-weight:500;margin-left:6px}
+.stageHelp{font-size:.81rem;line-height:1.5;color:#9dabae;margin:0 auto 0 6px;white-space:nowrap}
+.stageHelp span:last-child{display:none}
+@media(pointer:coarse){
+ .stageHelp span:first-child{display:none}
+ .stageHelp span:last-child{display:inline}
+}
+.objectTip{position:absolute;pointer-events:none;transform:translateX(-50%);padding:6px 10px;background:#151c20;color:#fff;border-radius:8px;box-shadow:0 3px 12px #02060baa;font-size:.85rem;border:1px solid #48605c;z-index:4}
+.zoomStack{display:flex;align-items:center;gap:3px;padding-inline:5px;border-radius:9px;background:#090d0f;margin-left:auto}
+.objectControls .zoomStack button{padding:3px;width:32px;height:32px}
+.zoomStack .readZoom{font-size:13px;width:45px;color:#c0cfe0}
+.objectControls{justify-content:center;flex-wrap:wrap;gap:6px;padding:7px 12px;border-top:1px solid #283137;background:#13181d;container-type:inline-size}
+.objectControls button{padding:7px 15px;color:#c6d0d2;font-size:.9rem;line-height:1.45;gap:7px;border-radius:8px;justify-content:center}
+.objectControls button[aria-pressed=true]{background:#1b3532;color:#83ebd5}
+.objectControls button:hover,.zoomStack button:hover{background:#293338;color:white}
+.objectControls button[data-do=list],.objectControls button[data-do=exit],.wideBoard .explorerBar{display:none}
+.wideBoard{grid-template-rows:minmax(0,1fr)}
+.wideBoard .objectControls button[data-do=exit]{display:flex;background:var(--yellow);color:#131c26;font-weight:650;margin-left:5px}
+.wideBoard .objectControls button[data-do=exit]:hover{background:#ffe69a}
+.objectStage .partMarker{position:absolute;top:0;left:0;height:30px;border-radius:8px;border:1px solid #3b504e;box-shadow:inset 0 1px #ffffff0a,0 4px 12px #0004;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 6px;font-size:13px;font-weight:550;color:#e5f1ef;background:#172023f5;pointer-events:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.partMarker:before{content:"";display:block;width:6px;height:6px;flex:none;border-radius:50%;background:#76e3ce;box-shadow:0 0 7px #68e6c944}
+.objectStage .partMarker.isNear,.objectStage .partMarker:hover{border-color:#9ef5e5;background:#203932}
+.objectStage .partMarker[aria-pressed=true]{border-color:#ffdb82;background:#ffcc59;color:#161d1d;font-weight:700;box-shadow:0 0 18px #ffcc4636}
+.partMarker[aria-pressed=true]:before{background:#2b2920}
+.wideBoard .explorerBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.wideBoard .explorerInfo{display:none}
+.wideBoard .objectControls button[data-do=list]{display:flex}
+.explorerInfo{min-width:0;min-height:0;border-left:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.browseBox{padding:17px 20px 14px;gap:9px;border-bottom:1px solid var(--line)}
+.browseBox label{flex:1;min-width:0;gap:8px;background:var(--bg);border-radius:9px;padding:8px 11px;color:var(--sub);border:1px solid var(--line)}
+.browseBox label:focus-within{border-color:var(--signal)}
+.browseBox input{background:none;color:var(--ink);font-size:.88rem;border:none;outline:none;width:100%;min-width:0;line-height:1.6;padding:0}
+.browseBox input::placeholder{color:var(--sub)}
+.browseBox button{border:1px solid var(--line);border-radius:9px;background:var(--surface);gap:6px;padding:8px 10px;font-size:.87rem;font-weight:600}
+.detailScroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:22px clamp(18px,1.7vw,28px);overflow-wrap:anywhere}
+.partTitle{gap:6px;margin:0 0 18px}
+.partTitle span{background:var(--softGold);border-radius:7px;font-size:.82rem;color:var(--accent);font-weight:600;gap:6px;padding:4px 9px;margin-right:auto}
+.partTitle button{border:1px solid var(--line);width:29px;height:29px;justify-content:center;border-radius:8px;color:var(--sub)}
+.partTitle button:hover,.browseBox button:hover,.exploreFurther button:hover{color:var(--signal);border-color:var(--signal)}
+.partCard h2{font-size:clamp(1.28rem,1.7vw,1.75rem);letter-spacing:-.015em;text-wrap:balance}
+.partCard p,.partCard li,.explorerInfo .guideSheet p{font-size:.925rem;line-height:1.8;color:var(--muted);margin-top:10px}
+.objectSpecs{background:var(--surface);border-radius:12px;padding:4px 15px;margin:18px 0 12px;font-size:.87rem;line-height:1.65}
+.objectSpecs>div{display:grid;grid-template-columns:minmax(85px,31%) 1fr;gap:12px;padding:10px 0}
+.objectSpecs>div+div{border-top:1px solid var(--line)}
+.objectSpecs dt{color:var(--sub)}
+.objectSpecs dd{margin:0;font-weight:550}
+.objectSteps h3,.exploreFurther h3{font-size:1rem;margin:20px 0 11px;letter-spacing:0}
+.objectSteps ol{padding:0;margin:0;list-style:none;counter-reset:action}
+.objectSteps li{position:relative;padding-left:30px;counter-increment:action}
+.objectSteps li:before{content:counter(action);position:absolute;left:0;top:3px;font:600 12px/21px Arial;text-align:center;width:21px;background:var(--surface);color:var(--signal);border-radius:50%}
+.objectDocs{gap:12px;margin-top:19px;flex-wrap:wrap}
+.objectDocs .source{font-size:.84rem;padding:0;margin:0;border:0;color:var(--signal)}
+.exploreFurther{border-top:1px solid var(--line);margin-top:20px}
+.exploreFurther h3{justify-content:space-between}
+.exploreFurther h3 small{font-size:.78rem;font-weight:400;color:var(--sub)}
+.exploreFurther>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exploreFurther button{min-width:0;gap:6px;border:1px solid var(--line);border-radius:9px;padding:10px 9px;font-size:.84rem;background:var(--bg);font-weight:550}
+.exploreFurther button svg:first-child{color:var(--signal)}
+.exploreFurther button small{margin-left:auto;font-size:.79rem;color:var(--sub);font-weight:400}
+.exploreFurther button svg:last-child{color:var(--sub)}
+.modelNote,.resultHint{font-size:.8rem;color:var(--sub);line-height:1.7;margin-top:15px}
+.partFilters{display:flex;flex-wrap:wrap;gap:7px}
+.partFilters button{padding:5px 10px;border-radius:7px;font-size:.85rem;color:var(--muted);font-weight:550;background:var(--surface)}
+.partFilters button[aria-pressed=true]{background:var(--yellow);color:#161e24}
+.resultHint{margin:13px 0 7px}
+#objectResults button{width:100%;text-align:left;gap:12px;font-size:.91rem;line-height:1.55;font-weight:600;padding:10px 8px;border-radius:9px}
+#objectResults button svg:first-child{color:var(--signal)}
+#objectResults button small{display:block;font-size:.8rem;font-weight:400;color:var(--sub);margin-top:3px}
+#objectResults button svg:last-child{margin-left:auto;color:var(--sub)}
+#objectResults button:hover,#objectResults button:focus-visible{background:var(--surface)}
+#objectResults button.chosenObject{color:var(--accent);background:var(--softGold)}
+.explorerInfo .guideSheet{padding:0;background:none}
+.explorerInfo .fnList p{font-size:.88rem;line-height:1.7;margin:3px 0}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-still=true]) .layerRail button,:root:not([data-still=true]) .objectControls button{transition:color .16s,background-color .16s,border-color .16s}
+ :root:not([data-still=true]) .partCard,:root:not([data-still=true]) #objectList{animation:arrive .22s ease-out both}
+}
+@media(max-width:1060px){
+ .explorerBody{grid-template-columns:minmax(0,1fr) 340px}
+ .barLinks{gap:13px}
+ .barLinks a{font-size:.85rem}
+ .exploreFurther button{gap:5px;font-size:.8rem}
+ .exploreFurther button svg:last-child{display:none}
+ .browseBox{padding:13px 15px}
+ .pinModes .openExplorer{padding:6px 8px;font-size:.85rem}
+}
+@media(max-width:950px){
+ .objectControls button{padding:6px 10px}
+ .objectControls{gap:4px}
+ .chipStamp{display:none}
+ .barLinks a:first-child{display:none}
+}
+@media(max-width:820px) and (orientation:portrait),(max-width:680px){
+ .explorerBar{padding:8px 12px;gap:9px;min-height:52px}
+ .explorerBar h1{font-size:1rem}
+ .leaveDetail{gap:4px}
+ .leaveDetail img{width:26px;height:26px}
+ .barLinks{gap:10px}
+ .barLinks button{padding:7px}
+ .barLinks .toPins{font-size:12px}
+ .barLinks button span,.barLinks a svg{display:none}
+ .chooseBoard select{padding:6px 24px 6px 8px;font-size:.8rem}
+ .chooseBoard svg{right:6px}
+ .explorerBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,55%) minmax(0,1fr)}
+ .explorerInfo{border:0;border-top:1px solid var(--line)}
+ .detailScroll{padding:14px 17px 25px}
+ .objectControls{padding:5px 6px;gap:4px}
+ .objectControls button{gap:5px;font-size:13px;min-height:34px}
+ .objectControls button svg{width:16px}
+ .browseBox{padding:8px 14px}
+ .browseBox input{font-size:16px;line-height:1.3}
+ .browseBox input::placeholder{font-size:.85rem}
+ .browseBox label{padding:6px 10px}
+ .browseBox button{padding:6px 10px}
+ .partTitle{margin:0 0 10px}
+ .partCard h2{font-size:1.25rem}
+ .partTitle button{width:34px;height:30px}
+ .partCard p{margin-top:7px}
+ .wideBoard .objectControls button{gap:4px;padding:6px}
+ .explorerInfo .guideSheet{margin:0}
+}
+@media(max-width:440px){
+ .explorerBar h1{font-size:.91rem}
+ .pinModes .openExplorer{flex:1;padding:6px 3px;font-size:.8rem;gap:4px}
+ .pinHead .pinModes button{padding:6px 4px;gap:4px;font-size:.8rem}
+ .explorerBar{gap:6px}
+ .objectControls button{font-size:12px;padding:5px 8px}
+}
+@media(max-width:380px){
+ .explorerBar{padding-inline:8px}
+ .leaveDetail img,.pinModes .openExplorer svg,.pinHead .pinModes button svg{display:none}
+ .wideBoard .objectControls>button svg{display:none}
+ .exploreFurther button{gap:4px;padding:9px 6px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .explorerBar{padding:4px 10px;min-height:40px}
+ .explorerBar h1{font-size:.95rem}
+ .barLinks a:first-child{display:none}
+ .barLinks button{padding:4px 7px;font-size:.8rem}
+ .explorerBody{grid-template-columns:minmax(0,1fr) min(42vw,340px);grid-template-rows:100%}
+ .objectControls{padding:2px}
+ .objectControls button{padding:4px 8px;font-size:.8rem}
+ .objectControls>button svg{display:none}
+ .exploreFurther>div{grid-template-columns:1fr}
+ .detailScroll{padding:12px}
+}
+@container (max-width:1050px){
+ .stageHelp{display:none}
+ .objectControls .modelDrag{margin-right:auto}
+ .objectControls .zoomStack{margin-left:auto}
+}
+@container (max-width:840px){
+ .objectControls>button{padding:6px 9px}
+ .wideBoard .objectControls button[data-do=exit] span{display:none}
+}
+@container (max-width:700px){
+ .objectControls>button{font-size:13px;padding:6px 7px}
+ .objectControls>button:not([data-do=exit]) svg{display:none}
+ .objectControls .zoomStack{padding:0;gap:0;margin:0}
+ .objectControls .zoomStack button{width:28px}
+ .objectControls .readZoom{width:39px;font-size:11px}
+ .wideBoard .objectControls button[data-do=list]{display:none}
+ .wideBoard .objectControls button[data-do=exit] svg{display:block}
+}
+@container (max-width:490px){
+ .objectControls .modelDrag button svg{display:none}
+ .objectControls .modelDrag button,.wideBoard .objectControls .modelDrag button{padding:4px 7px;min-height:29px}
+ .objectControls>button,.wideBoard .objectControls>button{padding:5px;font-size:12px}
+ .wideBoard .objectControls button[data-do=exit]{margin-left:0}
+}
+@container (max-width:410px){
+ .objectControls .modelDrag{padding:2px}
+ .objectControls .modelDrag button,.wideBoard .objectControls .modelDrag button{padding:4px 6px;font-size:12px}
+ .objectControls>button,.wideBoard .objectControls>button{padding:4px}
+ .wideBoard .objectControls button[data-do=focus]{display:none}
+}
+@container (max-width:345px){
+ .objectControls .modelDrag{margin-right:0}
+ .objectControls>button[data-do=focus]{display:none}
+ .objectControls .zoomStack button{width:26px}
+}
+@media(max-width:1030px){.chipStamp{display:none}}
+

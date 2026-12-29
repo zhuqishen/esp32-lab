@@ -1,0 +1,74 @@
+.coverArt{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.coverArt text,.partDrawing text{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.pcard .visual svg.coverArt{width:100%;max-width:100%;height:100%}
+.projectPoster svg.coverArt{height:auto}
+:root[data-theme=light] .projectPoster:has(.coverArt),
+.cards.projects:not(#ideaGrid) .pcard .visual:has(.coverArt){
+  background:radial-gradient(ellipse at 50% 45%,#243443,#151f29 68%,#121a23);
+  border-radius:13px;
+}
+.coverArt .ca-dial{transform:rotate(42deg);transform-origin:0 0}
+.coverArt .ca-pulse,.coverArt .ca-eyes,.coverArt .ca-heart,.coverArt .ca-wave{
+  transform-box:fill-box;transform-origin:center;
+}
+.coverArt .ca-level{transform-box:fill-box;transform-origin:center bottom}
+.coverArt .ca-tilt{transform-box:fill-box;transform-origin:center}
+.coverArt .ca-sweep{transform-box:fill-box;transform-origin:right bottom}
+.coverArt .ca-balance{transform-box:fill-box;transform-origin:40% bottom}
+@keyframes coverBalance{0%,20%,100%{transform:rotate(0deg)}52%,70%{transform:rotate(6deg)}}
+@keyframes coverBubble{0%,20%,100%{transform:translate(0,0)}52%,70%{transform:translate(-11px,7px)}}
+@keyframes coverReflection{0%,100%{opacity:.55;transform:translate(-5px,2px)}50%{opacity:1;transform:translate(4px,-3px)}}
+@keyframes coverBlink{0%,72%,100%{opacity:1}80%,91%{opacity:.2}}
+@keyframes coverSignal{0%,100%{opacity:.4}40%,62%{opacity:1}}
+@keyframes coverPulse{0%{transform:scale(.6);opacity:1}70%,100%{transform:scale(1.7);opacity:0}}
+@keyframes coverBeat{0%,75%,100%{transform:scale(1)}82%,93%{transform:scale(1.09)}}
+@keyframes coverEyes{0%,87%,100%{transform:scaleY(1)}91%,95%{transform:scaleY(.1)}}
+@keyframes coverFloat{50%{transform:translateY(-5px)}}
+@keyframes coverBob{0%,70%,100%{transform:none}82%{transform:translateY(-7px)}}
+@keyframes coverNote{0%,100%{transform:translateY(4px);opacity:.5}50%{transform:translateY(-7px);opacity:1}}
+@keyframes coverSend{0%,36%,100%{transform:translate(0,0)}62%,78%{transform:translate(9px,-7px)}}
+@keyframes coverLevel{0%,100%{transform:scaleY(.89)}35%{transform:scaleY(.41)}71%{transform:scaleY(1)}}
+@keyframes coverTurn{0%,18%,100%{transform:rotate(-40deg)}50%,74%{transform:rotate(60deg)}}
+@keyframes coverTap{0%,77%,100%{transform:none}85%,90%{transform:translateY(4px)}}
+@keyframes coverTilt{50%{transform:rotate(6deg)}}
+@keyframes coverMaze{
+  0%,100%{transform:none}
+  16%,84%{transform:translate(20px,0)}
+  32%,68%{transform:translate(20px,20px)}
+  48%,52%{transform:translate(0,20px)}
+}
+@keyframes coverRadar{50%{transform:rotate(53deg)}}
+@keyframes coverTrace{from{stroke-dashoffset:116}to{stroke-dashoffset:0}}
+@keyframes coverDrive{50%{transform:translateX(-13px)}}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-still=true]) .coverArt{
+    & .ca-signal{animation:coverSignal 2.8s ease-in-out infinite}
+    & .ca-blink{animation:coverBlink 2.8s ease-in-out infinite}
+    & .ca-pulse{animation:coverPulse 2.1s ease-out infinite}
+    & .ca-heart{animation:coverBeat 3s ease-in-out infinite}
+    & .ca-eyes{animation:coverEyes 4s infinite}
+    & .ca-float{animation:coverFloat 3.2s ease-in-out infinite}
+    & .ca-bob{animation:coverBob 3.15s ease-in-out infinite}
+    & .ca-send{animation:coverSend 3.5s ease-in-out infinite}
+    & .ca-note{animation:coverNote 2.9s ease-in-out infinite}
+    & .ca-level,& .ca-wave{animation:coverLevel 1.7s ease-in-out infinite}
+    & .ca-dial{animation:coverTurn 5.2s ease-in-out infinite}
+    & .ca-tap{animation:coverTap 3.2s ease-in-out infinite}
+    & .ca-tilt{animation:coverTilt 5s ease-in-out infinite}
+    & .ca-maze{animation:coverMaze 5s ease-in-out infinite}
+    & .ca-sweep{animation:coverRadar 5s ease-in-out infinite}
+    & .ca-balance{animation:coverBalance 6s ease-in-out infinite}
+    & .ca-bubble{animation:coverBubble 6s ease-in-out infinite}
+    & .ca-reflection{animation:coverReflection 4s ease-in-out infinite}
+    & .ca-drive{animation:coverDrive 4s ease-in-out infinite}
+    & .ca-trace{stroke-dasharray:96 20;animation:coverTrace 5s linear infinite}
+  }
+}
+@media print{.coverArt *{animation:none!important}}

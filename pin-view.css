@@ -1,0 +1,198 @@
+.pinWorkbench [hidden]{display:none!important}
+.pinWorkbench{--muted:var(--body,#444d58);overflow-wrap:anywhere}
+.pinWorkbench .pinHead,.pinModes,.pinModes button,.boardTools,.boardTools>div,.modelHint,.boardTools button,.modelHint button,.pinFind,.pinFind button,.modelFoot>div,.pinIndex,.pinExamples h4{display:flex;align-items:center}
+.pinWorkbench .pinHead,.boardTools,.modelHint,.pinExamples h4{justify-content:space-between}
+.pinWorkbench .pinHead{gap:12px;margin-bottom:19px}
+.pinWorkbench .pinHead>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px}
+.pinWorkbench .pinHead h2{margin:0;font-size:1.44rem}
+.pinHead span{font-size:.86rem;color:var(--sub)}
+.pinModes{padding:4px;flex-shrink:0;background:var(--bg);border:1px solid var(--line);border-radius:11px;gap:3px}
+.pinModes button{gap:6px;padding:7px 14px;font-size:.9rem;line-height:1.45;color:var(--sub);border-radius:7px;font-weight:600}
+.pinModes button:hover{color:var(--ink)}
+.pinModes button[aria-pressed=true]{background:var(--yellow);color:#191c22}
+.boardColumns{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(17px,2.1vw,30px);align-items:start}
+.boardLeft,.guideAside{min-width:0}
+.modelStage{border-radius:16px;border:1px solid #313c40;color:#e2eeed;background:#0b0d10;overflow:hidden;user-select:none}
+.boardTools,.modelHint{font-size:13px;font-weight:550;background:#13171c;color:#b8c6c7;gap:6px;padding:8px 12px}
+.boardTools{border-bottom:1px solid #283136}
+.boardTools>div{gap:4px}
+.boardTools button,.modelHint button,.pinFind button{justify-content:center;gap:6px}
+.boardTools button{padding:5px 10px;min-width:32px;height:31px;border-radius:7px;line-height:1.2}
+.boardTools button:hover,.boardTools button[aria-pressed=true]{background:#243237;color:#f1f6fc}
+.boardTools button[aria-pressed=true]{background:#1c3733;color:#83ebd5}
+.boardTools button[data-op=in],.boardTools button[data-op=out]{background:#1e272b;border:1px solid #354145;color:#edeff5;padding:4px}
+.boardTools button[data-op=in]:hover,.boardTools button[data-op=out]:hover{border-color:#97a8c0}
+.readZoom{width:52px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;color:#e2e9f0}
+.modelFrame{height:clamp(490px,64vh,630px);position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 53% 44%,#2838498a,transparent 77%),radial-gradient(#384557 .85px,transparent 1px) center / 16px 16px,#0d141f}
+.modelFrame canvas,.modelLabels{position:absolute;inset:0;width:100%;height:100%}
+.modelFrame canvas{cursor:grab;touch-action:none;outline-offset:-4px}
+.modelFrame canvas:active{cursor:grabbing!important}
+.modelLabels{pointer-events:none}
+.modelLabels [data-terminal]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.panMode canvas,.panMode .modelLabels [data-terminal]{cursor:move}
+.modelStage .modelFrame{background:radial-gradient(ellipse at center,#26423b66,transparent 75%),radial-gradient(#47575077 .82px,transparent 1.05px) center / 17px 17px,#0b0e11}
+.modelDrag{display:inline-flex;flex:none;gap:2px;padding:3px;background:#0b1013;border:1px solid #2c373c;border-radius:10px}
+.modelDrag button,.objectControls .modelDrag button{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;border-radius:6px;padding:5px 9px;min-height:30px;font-size:13px;line-height:1.25;font-weight:600;color:#b7c7da}
+.modelDrag button:hover{color:#f4f8ff;background:#243337}
+.modelDrag button[aria-pressed=true],.objectControls .modelDrag button[aria-pressed=true]{color:#83ebd5;background:#1a3934}
+.modelDrag button:focus-visible{outline:2px solid #77e6d0;outline-offset:1px}
+.pinLabel{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:3px;width:var(--pw);height:var(--ph);color:#eef3fa;background:#182431;border:1px solid #394756;border-radius:5px;padding:0 6px;font:600 13px/1.1 'Segoe UI',sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.pinLabel.second:not(.topRow){flex-direction:row-reverse}
+.pinLabel b{font-weight:700;flex:1}
+.pinLabel small{font-size:10px;color:#a6b6c9;font-weight:500;min-width:12px}
+.pinLabel:not(.topRow):after{content:"";background:var(--pincolor);width:5px;height:5px;border-radius:50%}
+.pinLabel.topRow{padding:2px 0;flex-direction:column;justify-content:center;gap:1px;letter-spacing:-.05em;font-size:11px}
+.pinLabel.topRow b{flex:none}
+.pinLabel.topRow.second{border-bottom:2px solid var(--pincolor)}
+.pinLabel.topRow.first{border-top:2px solid var(--pincolor)}
+.modelLabels.compact .pinLabel:not(.topRow){font-size:11px}
+.modelLabels.compact .pinLabel.topRow b{display:none}
+.modelLabels.compact .pinLabel.topRow small{font-weight:650;color:inherit}
+.pinLabel.isMuted{opacity:.26}
+.pinLabel.paired{border-color:#6af5dc;background:#123739;color:#cffeef}
+.pinLabel.near,.pinLabel:hover,.pinLabel:focus-visible{border-color:#bdccdc;color:#fff;opacity:1;z-index:2;background:#304256}
+.pinLabel[aria-pressed=true]{background:#ffcc59;border-color:#ffe397;color:#171c25;box-shadow:0 0 14px #ffd0463f;opacity:1}
+.pinLabel[aria-pressed=true] small{color:#463818}
+.pinLabel[aria-pressed=true]:not(.topRow):after{background:#171c25}
+.modelHint{border-top:1px solid #283136;padding:6px 12px;container-type:inline-size}
+.modelHint>button{color:#ffcc59;font-size:14px;min-height:32px;text-align:left}
+.modelHint>button:hover{text-decoration:underline}
+.standardMode .modelUsage{display:none}
+@container (max-width:330px){
+ .modelHint .modelDrag button{padding-inline:8px}
+ .modelHint .modelDrag button svg{display:none}
+ .modelHint>button{font-size:12px}
+}
+.boardLeft .legend{margin:13px 2px 0;color:var(--muted)}
+.boardLeft .legend i{width:8px;height:8px}
+.modelFoot{margin:9px 2px 0;font-size:.82rem}
+.paper .modelFoot p{line-height:1.75;color:var(--sub);margin:0}
+.modelFoot>div{gap:18px;margin-top:8px;flex-wrap:wrap}
+.modelFoot .source,.modelFoot .textlink{font-size:.84rem;margin:0;padding:0;border:0;background:none}
+.pinFind{gap:7px}
+.pinFind .searchbox{flex:1;min-width:0;height:44px;font-size:.92rem;padding-inline:12px}
+.pinFind button{height:44px;width:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}
+.pinFind button:disabled{opacity:.4;cursor:default}
+.pinFind button:enabled:hover{color:var(--accent);border-color:var(--accent)}
+#pinCount{font-size:.84rem;margin:8px 2px;color:var(--signal)}
+.guideSheet{border-radius:15px;background:var(--surface);padding:clamp(16px,1.6vw,24px);margin-top:14px}
+.pinIndex{font-size:.85rem;gap:10px;color:var(--sub)}
+.pinIndex span{font:700 .86rem/1.65 Consolas,monospace;background:var(--softGold);color:var(--accent);border-radius:5px;padding:1px 8px}
+.guideSheet .guideTitle h3{font-size:1.8rem;margin:10px 0 2px;line-height:1.2;letter-spacing:0}
+.guideTitle>b{font-size:.92rem;color:var(--signal);font-weight:600}
+.pinWorkbench .guideSheet p{margin:9px 0 0;font-size:.93rem;line-height:1.78;color:var(--muted)}
+.pinRisk{display:flex;align-items:start;gap:9px;padding:11px 13px;margin-top:12px;color:var(--accent);background:var(--softGold);border-radius:9px;font-size:.86rem;line-height:1.65}
+.pinRisk svg{margin-top:2px}
+.pinExamples{margin-top:19px}
+.pinExamples h4{font-size:1rem;margin:0 0 9px}
+.pinExamples h4 small{color:var(--sub);font-size:.79rem;font-weight:400}
+#exampleOptions{display:flex;flex-wrap:wrap;gap:6px}
+#exampleOptions button{max-width:100%;border-radius:7px;font-size:.84rem;background:var(--paper);color:var(--muted);border:1px solid var(--line);padding:5px 10px}
+#exampleOptions button:hover{border-color:var(--signal)}
+#exampleOptions button[aria-pressed=true]{background:var(--yellow);color:#1b1f26;font-weight:650;border-color:var(--yellow)}
+.wireGuide{padding-top:12px}
+.linkDiagram{border-radius:10px;padding:13px 15px;display:grid;gap:8px;background:var(--bg);border:1px solid var(--line)}
+.linkDiagram>div:first-child{display:flex;justify-content:space-between;color:var(--sub);font-size:.8rem;gap:12px}
+.linkDiagram>div:first-child span:last-child{text-align:right}
+.pinConnection{--cord:var(--signal);display:grid;grid-template-columns:minmax(0,max-content) minmax(38px,1fr) minmax(0,max-content);align-items:center;gap:12px;font-size:.87rem;line-height:1.45}
+.pinConnection.supply{--cord:#ec6469}
+.pinConnection.return{--cord:#8b9bb2}
+.pinConnection b{font-weight:600}
+.pinConnection button{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:6px;text-align:left;line-height:1.55;font-weight:650;color:var(--signal)}
+.pinConnection button.mainPad{color:var(--accent)}
+.pinConnection button:hover{text-decoration:underline}
+.pinConnection button small{font:12px/1.5 Consolas,monospace}
+.linkDiagram>small{color:var(--sub);font-size:.77rem;line-height:1.55}
+.pinConnection b:last-child{text-align:right}
+.pinConnection i{display:block;position:relative;height:2px;background:var(--cord)}
+.pinConnection i:after,.pinConnection i:before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--cord)}
+.pinConnection i:after{left:auto;right:-3px}
+.guideSheet details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.guideSheet summary{cursor:pointer;font-size:.93rem;font-weight:600}
+.guideSheet summary:hover{color:var(--signal)}
+.fnList code{display:block;color:var(--signal);margin:12px 0;white-space:normal}
+.fnList>div{font-size:.9rem;margin:10px 0}
+.pinWorkbench .fnList p{margin:2px 0;font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]) .guideSheet{animation:pinEnter .25s ease-out}
+ html:not([data-still=true]) .pinConnection i{animation:linkPin .42s ease-out backwards;transform-origin:left center}
+ html:not([data-still=true]) .pinConnection:nth-child(3) i{animation-delay:.08s}
+ html:not([data-still=true]) .pinConnection:nth-child(4) i{animation-delay:.16s}
+}
+@keyframes linkPin{from{transform:scaleX(0)}}
+@keyframes pinEnter{from{opacity:.45;transform:translateY(6px)}}
+@media(min-width:761px){
+ .standardMode .guideAside{position:sticky;top:88px}
+ .pinWorkbench:not(.standardMode) .boardLeft{position:sticky;top:85px}
+}
+@media(max-width:1040px){
+ .boardColumns{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+ .boardTools{padding-inline:8px}
+ .boardTools button{padding-inline:7px}
+ .modelHint{padding-inline:11px}
+ .pinModes button{padding-inline:9px}
+ .pinLabel:not(.topRow){padding:0 3px;gap:2px;font-size:12px}
+ .pinLabel:not(.topRow):after{width:4px;height:4px}
+}
+@media(max-width:860px){
+ .boardTools>div{gap:2px}
+ .boardTools button{padding-inline:5px}
+ .boardTools button[data-op=reset] svg{display:none}
+ .modelHint{font-size:12px}
+ .modelHint button{font-size:13px}
+ .pinWorkbench.paper{padding:16px}
+}
+@media(max-width:760px){
+ .boardColumns{grid-template-columns:minmax(0,1fr)}
+ .pinWorkbench .pinHead{flex-wrap:wrap;gap:10px;margin-bottom:14px}
+ .pinWorkbench .pinHead h2{font-size:1.28rem}
+ .pinHead span{font-size:.81rem}
+ .pinModes{padding:3px}
+ .pinModes button{font-size:.84rem;padding:6px 10px}
+ .modelFrame{height:clamp(400px,113vw,530px)}
+ .modelFrame.horizontalPins{height:clamp(390px,105vw,520px)}
+ .pinFind .searchbox input{font-size:16px}
+ .boardLeft{display:contents}
+ .boardLeft .legend{order:2;margin:0;gap:13px}
+ .boardLeft .modelFoot{order:3;margin-top:-8px}
+ .boardColumns{gap:14px}
+ .pinLabel:not(.topRow){padding:0 3px}
+ .pinLabel:not(.topRow):after{display:none}
+ .pinLabel:not(.topRow).paired{border-color:#6af5dc}
+ .pinLabel:not(.topRow)[aria-pressed=true]{border-color:#ffcf45}
+ .pinLabel:not(.topRow).first{border-right:2px solid var(--pincolor)}
+ .pinLabel:not(.topRow).second{border-left:2px solid var(--pincolor)}
+ .pinLabel:not(.topRow) b{letter-spacing:-.04em}
+ .guideSheet{margin-top:10px}
+ .guideTitle h3{font-size:1.55rem}
+}
+@media(max-width:460px){
+ .pinWorkbench.paper{padding:11px}
+ .pinHead>div:first-child{width:100%;justify-content:space-between}
+ .pinHead .pinModes{width:100%}
+ .pinHead .pinModes button{flex:1;justify-content:center}
+ .pinHead>div:first-child span{font-size:12px}
+ .modelLabels.compact .pinLabel:not(.topRow) small{font-size:9px}
+ .modelLabels.compact .pinLabel:not(.topRow){font-size:10px}
+ .pinLabel.topRow{letter-spacing:-.08em}
+ .modelLabels.compact .pinLabel.topRow small{font-size:9px;min-width:unset}
+ .pinFind{gap:5px}
+ .pinFind .searchbox{padding-inline:9px}
+ .pinFind input::placeholder{font-size:.83rem}
+ .boardTools button[data-op=labels]{padding-inline:7px}
+ .guideSheet{padding:14px}
+ .pinHead .pinModes button{min-height:34px}
+ .boardTools button{font-size:12px}
+ .pinConnection{font-size:.83rem}
+ .modelHint button{gap:4px}
+}
+@media(max-width:360px){
+ .boardTools{padding-inline:4px}
+ .boardTools .readZoom{width:38px;font-size:12px}
+ .modelHint button svg{display:none}
+ .modelHint{padding-inline:8px}
+}
+@media print{
+ .boardColumns{display:block}
+ .modelStage,.pinFind,.pinModes,.modelFoot,.legend{display:none}
+}

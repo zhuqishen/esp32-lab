@@ -1,0 +1,215 @@
+.experiment {
+  display:grid;
+  grid-template-columns:minmax(0, 38%) minmax(0, 1fr);
+  align-items:center;
+  gap:clamp(16px, 2.3vw, 30px);
+  border:1px solid var(--line);
+  border-radius:var(--round,18px);
+  padding:clamp(16px, 2.3vw, 28px);
+  background:var(--paper);
+  color:var(--ink);
+  container:ex-layout / inline-size;
+}
+.experiment .ex-stage {
+  min-width:0;
+  display:grid;
+  place-items:center;
+  align-self:stretch;
+  border-radius:13px;
+  padding:10px;
+  background-color:var(--surface,var(--bg));
+  background-image:radial-gradient(color-mix(in srgb, var(--sub) 22%,transparent) .7px,transparent .9px);
+  background-size:13px 13px;
+  border:1px solid var(--line);
+}
+.ex-stage .ex-art {
+  width:min(100%,315px);
+  height:auto;
+  aspect-ratio:5/3;
+  overflow:visible;
+}
+.pcard .visual .ex-art {
+  width:auto;
+  height:98%;
+  max-width:94%;
+  transition:transform .3s ease;
+}
+.pcard:hover .ex-art {transform:translateY(-3px)}
+.ex-main {min-width:0}
+.experiment .ex-main small {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-size:.8rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--sub);
+}
+.experiment .ex-main small::before {
+  content:"";
+  height:8px;
+  width:8px;
+  border-radius:50%;
+  background:var(--yellow);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--yellow) 16%,transparent);
+  margin-left:4px;
+}
+.experiment .ex-main h2 {
+  margin:7px 0;
+  font-size:clamp(1.17rem, 1vw + .6rem, 1.4rem);
+}
+.experiment .ex-main p {
+  margin:0;
+  font-size:.92rem;
+  line-height:1.7;
+  color:var(--sub);
+}
+.experiment .ex-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:15px 0 12px;
+}
+.experiment .ex-actions button {
+  background:var(--surface,var(--bg));
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:8px 13px;
+  min-height:42px;
+  font-size:.91rem;
+  font-weight:650;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:transform .12s ease,border-color .2s,background-color .2s;
+}
+.experiment .ex-actions button:hover {border-color:var(--sub)}
+.experiment .ex-actions button:active {transform:translateY(2px)}
+.experiment .ex-actions button.ex-primary {
+  border-color:var(--yellow);
+  background:var(--yellow);
+  color:#1e2025;
+}
+.experiment .ex-actions button[aria-pressed=true] {
+  background:color-mix(in srgb,var(--yellow) 15%,var(--paper));
+  border-color:color-mix(in srgb,var(--yellow) 75%,var(--ink));
+}
+.experiment .ex-actions button[aria-disabled=true] {cursor:wait;opacity:.78}
+.experiment .ex-actions [data-ex-cmd=key] {touch-action:none;-webkit-touch-callout:none}
+.experiment .ex-actions [data-ex-cmd=react] {min-width:130px}
+.experiment .ex-status {
+  border-left:3px solid var(--yellow);
+  padding:2px 0 2px 12px;
+  line-height:1.65;
+  font-size:.91rem;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.experiment .ex-range {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  width:100%;
+  font-size:.88rem;
+  margin-top:3px;
+}
+.ex-range output {font:700 1rem Consolas,monospace}
+.experiment .ex-range input {
+  grid-column:1/-1;
+  accent-color:var(--yellow);
+  width:100%;
+  min-width:0;
+  height:30px;
+  margin:0;
+  cursor:ew-resize;
+}
+.experiment :is(button,input):focus-visible {outline:3px solid #6299ed;outline-offset:3px}
+.experiment[data-experiment=p4] {grid-template-columns:minmax(0, 51%) minmax(0, 1fr)}
+.experiment .ex-touch {
+  width:100%;
+  max-width:520px;
+  aspect-ratio:1024/600;
+  position:relative;
+  background:#111b32;
+  box-shadow:0 0 0 6px #3c4a58,0 4px 18px #0002;
+  border-radius:7px;
+  user-select:none;
+}
+.ex-hits {
+  text-align:center;
+  padding-top:2.3%;
+  color:#f5f8ff;
+  font:700 .88rem Consolas,monospace;
+}
+.experiment button.ex-target {
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  min-width:44px;
+  width:12.5%;
+  aspect-ratio:1;
+  color:#fff;
+  background:#08766f;
+  box-shadow:0 0 0 3px #51e4cd80,0 0 18px #34ebd056;
+  border-radius:50%;
+  font:700 .73rem Consolas,monospace;
+  transition:left .12s ease-out,top .12s ease-out;
+}
+.experiment button.ex-target:active {background:#03635d}
+.ex-art .ex-spin {animation:ex-spin 5s linear infinite;transform-origin:78px 72px}
+.ex-art .ex-eq,.ex-art .ex-bars,.ex-art .ex-die,.ex-art .ex-leaves,.ex-art .ex-keycap,.ex-art .ex-pulse {
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.ex-art .ex-eq {animation:ex-eq .78s ease-in-out alternate infinite}
+.ex-art .ex-data {stroke-dasharray:5 6;animation:ex-dash 1s linear infinite}
+.ex-art .ex-colon {animation:ex-clock 2s steps(1,end) infinite}
+.ex-art .ex-pulse {animation:ex-glow 1.6s ease-in-out alternate infinite}
+.ex-art .ex-leaves {transform-origin:center bottom;animation:ex-sway 3.8s ease-in-out infinite alternate}
+.pcard .ex-art .ex-wave {animation:ex-wave 2.6s linear infinite}
+.pcard .ex-art .ex-wave1 {animation-delay:.3s}
+.pcard .ex-art .ex-wave2 {animation-delay:.6s}
+.pcard .ex-art .ex-die {animation:ex-toss 4s ease-in-out infinite}
+.pcard .ex-art .ex-keycap {animation:ex-tap 3s ease-in-out infinite}
+.pcard .ex-art .ex-bars {transform-origin:center bottom;animation:ex-bars 2.8s ease-in-out alternate infinite}
+.pcard .ex-art .ex-bars:nth-child(odd) {animation-delay:-1.3s}
+.experiment[data-experiment=c5] .ex-wave {animation:ex-receive .35s ease-out}
+.experiment [data-ex-cmd=roll][aria-disabled=true] {min-width:108px}
+.experiment[data-experiment=h2] .ex-stage.ex-rolling .ex-die {animation:ex-roll .23s ease-out}
+@keyframes ex-spin {to {transform:rotate(360deg)}}
+@keyframes ex-eq {0% {transform:scaleY(.35)} 60% {transform:scaleY(1.15)} 100% {transform:scaleY(.77)}}
+@keyframes ex-dash {to {stroke-dashoffset:-22}}
+@keyframes ex-clock {50% {opacity:0}}
+@keyframes ex-glow {to {transform:scale(1.08);opacity:.82}}
+@keyframes ex-sway {from {transform:rotate(-3deg)}to {transform:rotate(4deg)}}
+@keyframes ex-wave {0%,55%,100% {opacity:1}75% {opacity:.36}}
+@keyframes ex-toss {0%,72%,100% {transform:none}80% {transform:translateY(-6px) rotate(-8deg)}90% {transform:rotate(6deg)}}
+@keyframes ex-tap {0%,10%,20%,30%,40%,50%,100% {transform:none}5%,25%,45% {transform:translateY(9px)}}
+@keyframes ex-bars {to {transform:scaleY(.65)}}
+@keyframes ex-receive {from {opacity:.32}}
+@keyframes ex-roll {from {opacity:.38;transform:rotate(-23deg) scale(.68)}}
+@media(max-width:1000px) {
+  .experiment[data-experiment=p4] {grid-template-columns:minmax(0,1fr)}
+  .experiment[data-experiment=p4] .ex-stage {padding:18px}
+}
+@media(max-width:650px) {
+  .experiment {grid-template-columns:minmax(0,1fr)}
+  .experiment .ex-stage {padding:4px}
+  .experiment .ex-stage .ex-art {max-width:242px}
+  .experiment .ex-actions button {min-height:44px}
+}
+@container ex-layout (max-width:430px) {
+  .experiment .ex-stage,.experiment .ex-main {grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ex-art,.ex-art *,.experiment * {animation:none!important;transition:none!important}
+  .pcard:hover .ex-art {transform:none}
+}
+[data-still=true] .ex-art,[data-still=true] .ex-art *,[data-still=true] .experiment * {animation:none!important;transition:none!important}
+[data-still=true] .pcard:hover .ex-art {transform:none}
+@media print {.experiment {display:none}}

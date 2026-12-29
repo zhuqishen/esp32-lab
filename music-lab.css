@@ -1,0 +1,67 @@
+.mLab {
+  width:100%;min-width:0;background:#101a29;color:#f0f7ff;line-height:1.25;
+  font-size:14px;font-weight:500;display:flex;flex-direction:column;justify-content:center;
+  gap:12px;align-items:stretch;min-height:232px;container-type:inline-size;
+  user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums;
+}
+.mLab button {
+  display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:40px;
+  border-radius:10px;background:#203044;color:#fff;border:1px solid #35475d;
+  font-size:13px;font-weight:600;line-height:1.2;transition:transform .12s,background .12s;
+  -webkit-touch-callout:none;cursor:pointer;touch-action:manipulation;
+}
+.mLab button:focus-visible{outline:2px solid #55e4ce;outline-offset:2px}
+@media(hover:hover){.mLab button:hover{background:#314760;border-color:#7b8fa3}}
+.mLab button:is(:active,.mLab-hit){background:#ffcf45;color:#101a29;transform:translateY(2px)}
+.mLab svg {display:block;width:100%;min-width:0;overflow:visible;pointer-events:none}
+.mLab svg.mLab-icon{width:21px;height:21px}
+.mLab .mLab-row,.mLab .mLab-controls,.mLab .mLab-meter {display:flex;align-items:center;justify-content:space-between;gap:7px}
+.mLab .mLab-row {font-size:13px;color:#b8cbdc;line-height:20px}
+.mLab .mLab-row b{font-size:14px;color:#55e4ce;letter-spacing:.4px}
+.mLab .mLab-controls button{flex:1;white-space:nowrap}
+.mLab .mLab-meter {height:38px;gap:12px}
+.mLab .mLab-meter strong {min-width:36px;font-size:19px;color:#ffcf45}
+.mLab .mLab-meter svg{flex:1;height:36px}
+.mLab .mLab-meter span {font:600 14px/1.1 ui-monospace,Consolas,monospace;white-space:nowrap;min-width:56px;text-align:right;color:#55e4ce}
+.mLab .mLab-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,2cqw,10px)}
+.mLab .mLab-key{
+  position:relative;height:133px;display:flex;flex-direction:column;gap:6px;
+  color:var(--note);font-size:15px;background:linear-gradient(#1d3244,#192739);
+  border:1px solid #354a5c;border-bottom:3px solid var(--note);border-radius:13px;
+  box-shadow:0 4px 0 #060e18;overflow:hidden
+}
+.mLab .mLab-key span {font:600 12px/19px ui-monospace,monospace;color:#e4edf6;background:#091724a6;border-radius:5px;width:21px;height:19px}
+.mLab .mLab-fruit{width:88%;height:clamp(44px,16cqw,62px);transition:transform .15s;filter:drop-shadow(0 4px 3px #040c1e66)}
+.mLab .mLab-key:is(.mLab-hit,:active) {background:var(--note);border-color:var(--note);box-shadow:0 0 18px color-mix(in srgb,var(--note) 22%, transparent);color:#101a29;transform:translateY(4px)}
+.mLab .mLab-key.mLab-hit .mLab-fruit{transform:translateY(-3px) rotate(-9deg) scale(1.1)}
+.mLab .mLab-song {font-size:13px;min-width:75px;padding:0 9px;color:#ffcf45;min-height:36px}
+.mLab .mLab-screen {height:clamp(124px,50cqw,158px);background:#0a121e;border-radius:5px}
+.mLab .mLab-screen.mLab-hit {box-shadow:0 0 0 2px #ff876e}
+.mLab .mLab-ball {transition:transform .11s ease-out;filter:drop-shadow(0 0 3px #ffcf4588)}
+.mLab.mLab-maze .mLab-controls button {touch-action:none}
+.mLab.mLab-maze button:last-child {margin-left:5px;color:#55e4ce}
+.mLab .mLab-knob {position:relative;align-self:center;width:200px;height:180px}
+.mLab .mLab-dial {
+  position:absolute;inset:35px 35px auto;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle at 45% 15%,#3b5167,#25354c 55%,#162030 91%);
+  border:2px solid #53677c;box-shadow:0 8px 12px #030b15,inset 0 2px 2px #ffffff35,inset 0 -5px 6px #08111c;
+  flex-direction:column;gap:6px;touch-action:none;cursor:ns-resize
+}
+.mLab .mLab-dial span{position:absolute;inset:4px;pointer-events:none}
+.mLab .mLab-dial span::after{content:"";position:absolute;left:50%;top:1px;transform:translateX(-50%);width:4px;height:14px;border-radius:3px;background:#ffcf45;box-shadow:0 0 8px #ffcf45a1}
+.mLab .mLab-dial b{font-size:29px;line-height:1.1;letter-spacing:-.6px}
+.mLab .mLab-dial small{font-size:12px;color:#cad6e4}
+.mLab .mLab-dial[aria-pressed=true] b{color:#ff9875}
+.mLab .mLab-dial:active{background:#273c50;color:white}
+.mLab.mLab-focus .mLab-controls [data-ml=mute]{flex:1.6;color:#ffcf45}
+.mLab.mLab-equalizer .mLab-controls {gap:5px}
+.mLab.mLab-equalizer button {font-size:13px;border-radius:8px}
+.mLab.mLab-equalizer button[aria-pressed=true]{background:#ffcf45;color:#101a29;border-color:#ffcf45}
+.mLab.mLab-equalizer [data-ml=pause]{flex:0 0 36px}
+.mLab .mLab-graph{height:clamp(125px,42cqw,154px)}
+@container (max-width:315px){
+  .mLab .mLab-row,.mLab.mLab-equalizer button{font-size:12px}
+  .mLab .mLab-controls{gap:4px}
+  .mLab .mLab-key{height:120px}
+}
+@media(prefers-reduced-motion:reduce){.mLab *{transition:none!important}}

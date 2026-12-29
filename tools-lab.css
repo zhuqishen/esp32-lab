@@ -1,0 +1,20 @@
+.trialPitch .trialTabs{width:min(100%,360px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.projectHead h1,.pcard .ct h3{text-wrap:balance}
+.trialPitch .trialTabs button{padding:7px 3px;font-size:.91rem}
+.trialPitch .trialTabs button[aria-pressed=true]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.makerTrial:has(.labMachine){background:linear-gradient(145deg,#14232c,#0e171e 76%);border-color:#2c404a}
+.labScreen{background:radial-gradient(ellipse at center,#10212e,#080e15 74%);border:1px solid #293a46;border-radius:13px;box-shadow:inset 0 2px 10px #0004;overflow:hidden}
+.labScreen .kitLCD{display:block;width:100%;max-height:210px;margin:auto;font:550 15px/1.1 Consolas,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.labMachine .tryButtons{margin-top:13px;gap:7px}
+.labMachine .tryButtons button{min-height:39px;font-size:.89rem;padding:6px 10px}
+.labMachine .tryButtons button:disabled{color:#b4c6d6;opacity:.72;background:#172634;border-color:#364450}
+.toolSlider{display:grid;grid-template-columns:auto 1fr 54px;gap:10px;align-items:center;font-size:.9rem;color:#c9d5de;line-height:1.4;margin-top:12px}
+.toolSlider output{font:600 .94rem Consolas,monospace;color:#83eed5;text-align:right}
+.toolSlider input{width:100%;min-width:0;accent-color:#74dfc9;cursor:pointer}
+@media(max-width:490px){
+ .trialPitch .trialTabs{width:100%}
+ .trialPitch .trialTabs button{font-size:.875rem}
+ .labMachine .tryButtons button{padding-inline:7px;font-size:.875rem}
+ .toolSlider{font-size:.875rem;gap:6px;grid-template-columns:auto 1fr 48px}
+ .labMachine .tryButtons:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+}

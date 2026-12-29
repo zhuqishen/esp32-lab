@@ -1,0 +1,228 @@
+.wireLab{
+ --wbg:#0b0d10;--wpanel:#13171c;--wtile:#1a2026;--wline:#30373f;--wtext:#f0f3f5;--wsub:#acb6c2;
+ --wa:#ffcc59;--lead:#83ebd5;--wlink:#83ebd5;
+ background:var(--wbg);color:var(--wtext);font-size:16px;line-height:1.58;isolation:isolate;
+}
+.wireLab button,.wireLab a{outline-offset:2px;touch-action:manipulation}
+.wireLab :is(button,a,canvas,summary):focus-visible{outline:2px solid var(--wlink)}
+.wireLab button,.wireLab a,.benchTitle,.benchTop,.benchTools,.benchZoom,.benchStrip,.benchModes,.benchProgress,.benchTicks,.benchPager,.benchKind,.benchInspect>div,.benchLinks{display:flex;align-items:center}
+.wireLab button,.wireLab a{gap:7px;font-size:14px;line-height:1.35;font-weight:560}
+.wireLab button{cursor:pointer;justify-content:center}
+.wireLab a{color:var(--wlink)}
+.wireLab button:disabled{opacity:.4;cursor:default}
+.wireLab svg{flex:none}
+.wireLab .benchReading p{white-space:normal;color:#d3dbe2;line-height:1.72;margin:6px 0 0;font-size:16px}
+.wireBig{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;overflow:hidden}
+.wireInline{margin:18px 0;border-radius:15px;overflow:hidden;border:1px solid var(--wline)}
+.benchTop{gap:21px;min-height:60px;padding:10px 22px;background:#13171c;border-bottom:1px solid var(--wline)}
+.benchTitle{gap:12px;min-width:0}
+.benchTitle h1{font-size:19px;letter-spacing:0;line-height:1.5}
+.benchTitle b{font-size:14px;line-height:1.6;white-space:nowrap;color:#91f4e3;padding:2px 9px;background:#1c383b;border-radius:6px}
+a.backToBuild{padding:6px 16px 6px 0;border-right:1px solid var(--wline);color:var(--wsub)}
+a.backToBuild:hover{color:#fff}
+.benchBoard,.wireExpand{margin-left:auto}
+.benchTop .benchBoard{color:#c2cede}
+.benchBoard span{color:var(--wlink);margin-left:5px}
+.wireInline .benchTop{min-height:44px;padding:9px 15px}
+.wireInline .wireExpand{padding:7px 11px;border-radius:7px;color:#151c23;background:var(--wa);font-weight:650}
+.wireBig .benchMain{display:grid;grid-template-columns:minmax(0,1fr) clamp(355px,30vw,440px);min-height:0}
+.benchStage{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(#242a30 1px,transparent 1px) 0 0/19px 19px,radial-gradient(ellipse at 54% 36%,#14191f,#0b0d10 82%)}
+.wireInline .benchStage{height:clamp(445px,60vh,670px)}
+.benchFrame{min-height:0;position:relative;isolation:isolate;overflow:hidden}
+.benchFrame canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;touch-action:none;cursor:grab;user-select:none}
+.benchFrame canvas:active{cursor:grabbing!important}
+.benchGlass,.benchFrame .modelLabels{pointer-events:none}
+.benchFrame canvas:focus-visible{outline-offset:-3px}
+.benchTools,.benchStrip{gap:7px;padding:12px 16px;min-width:0;flex-wrap:wrap}
+.benchTools>button,.benchModes button,.benchZoom button,.benchProgress button{border-radius:8px;padding:7px 11px;min-height:34px;color:#c9d5e5;background:#191e24;border:1px solid #313a44}
+.benchTools button:hover,.benchModes button:hover,.benchZoom button:hover,.benchProgress button:hover,.benchPager button:first-child:not(:disabled):hover{color:white;background:#252f37}
+.benchTools .modelDrag button,.benchModes button{font-size:14px;padding:6px 10px;min-height:32px;line-height:1.35}
+.benchTools .modelDrag button[aria-pressed=true],.benchTools>button[aria-pressed=true],.benchModes button[aria-pressed=true]{background:#1d3836;color:#83ebd5;border-color:#345d55}
+.benchZoom,.benchModes{border:1px solid var(--wline);padding:3px;background:#0e1014;border-radius:10px;gap:2px}
+.benchZoom{margin-left:auto}
+.benchZoom button,.benchModes button{background:transparent;border:none}
+.benchZoom button{width:34px;height:32px;min-height:32px;padding:0}
+.benchZoom .readZoom{width:48px;font-size:14px;display:block}
+.benchStrip{justify-content:space-between}
+.benchGuide{color:var(--wsub);font-size:14px}
+.benchInfo{min-height:0;min-width:0;background:var(--wpanel);display:flex;flex-direction:column}
+.wireBig .benchInfo{border-left:1px solid var(--wline)}
+.wireInline .benchInfo{border-top:1px solid var(--wline)}
+.benchActions{padding:18px 21px 15px;border-bottom:1px solid var(--wline)}
+.benchProgress{gap:7px}
+.benchProgress b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:auto}
+.benchProgress button{min-height:34px;padding:6px 9px;gap:5px}
+.benchProgress button[aria-pressed=true]{background:var(--wa);color:#101922}
+.benchTicks{gap:4px;margin:2px 0 6px}
+.benchTicks button{flex:1 1 auto;height:24px;padding:0}
+.benchTicks button:before{content:"";height:5px;flex:1;background:#333c46;border-radius:5px}
+.benchTicks button.isPast:before{background:#569f96}
+.benchTicks button[aria-current=step]:before{background:var(--wa);height:7px}
+.benchTicks button:hover:before{background:white}
+.benchPager{gap:9px}
+.benchPager button{border:1px solid #39404b;border-radius:9px;min-height:42px;font-size:15px;color:#eef4fc;background:#20272e;flex:1}
+.benchPager .goNext{background:var(--wa);color:#1c1a0c;border-color:var(--wa);font-weight:700;flex:1.42}
+.benchPager .goNext:hover{background:#ffe483}
+.benchReading{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#4d627e transparent;padding:17px 21px 23px;overscroll-behavior:contain}
+.benchKind{gap:10px;font-size:18px;font-weight:650;margin-bottom:13px}
+.benchKind span{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--lead);flex-shrink:0;font-size:14px;font-weight:600;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--lead) 11%,#12161c)}
+.benchKind span:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.benchPorts{display:flex;gap:7px;position:relative;flex-direction:column}
+.benchPorts:after{content:"";position:absolute;left:24px;top:calc(25% + 13px);bottom:calc(25% + 13px);border-left:2px dotted var(--lead);pointer-events:none}
+.benchPorts button{flex:1;justify-content:flex-start;text-align:left;border-radius:10px;border:1px solid #313a44;background:var(--wtile);color:var(--wtext);padding:9px 12px;gap:12px}
+.benchPorts button:is(:hover,[aria-pressed=true]){border-color:var(--lead);background:#232c34}
+.benchDot{flex:none;border:1.5px solid var(--lead);color:var(--lead);width:24px;height:24px;display:grid;place-items:center;font-weight:700;border-radius:50%}
+.benchPorts button b,.benchPorts button small{display:block;overflow-wrap:anywhere;line-height:1.4}
+.benchPorts button small{font-size:14px;font-weight:450;color:var(--wsub)}
+.benchPorts button b{margin-top:2px;font-size:16px;letter-spacing:.01em}
+.benchPorts svg{margin-left:auto;color:var(--wsub)}
+.benchWhy{margin:17px 0 14px}
+.benchInspect{padding:14px;background:#101418;border:1px solid #343d45;border-radius:10px;margin-bottom:12px;font-size:15px}
+.benchInspect>div{gap:10px;justify-content:space-between}
+.benchInspect button{color:var(--wlink);white-space:nowrap}
+.benchInspect strong{color:var(--wa);display:block;margin-top:8px}
+.benchInspect .textlink{display:inline-flex;color:var(--wlink);margin-top:9px}
+.benchLinks{flex-wrap:wrap;margin-top:8px}
+.benchNotice,.wireLab .benchReading p.benchCaution{font-size:14px;line-height:1.7;color:#f6d48c;background:#302819;border-radius:9px;padding:10px 13px}
+.benchList{font-size:15px;margin:16px 0;border-top:1px solid var(--wline);border-bottom:1px solid var(--wline)}
+.benchList summary{cursor:pointer;padding:12px 0;font-weight:600;color:#ccd4dc}
+.benchList button{justify-content:flex-start;color:var(--wtext);text-align:left;width:100%;padding:10px 6px;margin-bottom:5px;gap:10px;border-radius:9px}
+.benchList button span:first-child{color:var(--wsub);min-width:22px;text-align:center}
+.benchList button[aria-current=step],.benchList button:hover{background:var(--wtile);color:var(--wa)}
+.benchList button small{font-size:14px;display:block;color:var(--wsub);margin-top:4px}
+.benchSource{font-size:14px;color:var(--wsub);line-height:1.8}
+.benchSource a{display:inline-flex;margin-top:6px}
+.wireInline .benchActions{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;column-gap:22px;padding-bottom:10px}
+.wireInline .benchPager{grid-column:2;grid-row:1/3}
+.wireInline .benchTicks{margin-bottom:0}
+.wireInline .benchPorts{display:grid;grid-template-columns:1fr 1fr}
+.wireInline .benchPorts:after{display:none}
+.wireEntry{margin-top:16px;display:inline-flex;gap:8px;align-items:center;padding:8px 16px;min-height:39px;font-size:15px;font-weight:650;background:var(--yellow);border-radius:9px;color:#171d22}
+.wireEntry:hover,.wireInline .wireExpand:hover{background:#ffe187}
+.wireEntry small{font-size:14px;opacity:.77}
+@media(max-width:1080px){
+ .benchGuide{display:none}
+ .benchTools,.benchStrip{padding:10px}
+ .benchTools{gap:5px}
+ .benchTools>button{padding-inline:8px}
+ .benchActions,.benchReading{padding:14px}
+ .wireInline .benchActions{display:block}
+ .wireInline .benchTicks{margin:1px 0 5px}
+}
+@media(max-width:850px){
+ .wireBig .benchMain{display:block;overflow-y:auto;overscroll-behavior:contain}
+ .wireBig .benchStage{height:clamp(325px,50dvh,530px)}
+ .wireBig .benchInfo{border-left:0;border-top:1px solid var(--wline)}
+ .wireBig .benchReading{overflow:visible}
+ .wireBig .benchActions{position:sticky;top:0;z-index:1;background:var(--wpanel)}
+ .benchTitle h1{font-size:16px}
+ .benchTop{min-height:50px;gap:12px;padding:9px 14px}
+ .benchTop .benchBoard span{display:none}
+ .benchTools .modelDrag button{padding-inline:7px}
+}
+@media(max-width:610px){
+ .wireInline{margin-inline:-10px}
+ .wireInline .benchStage{height:clamp(340px,49dvh,465px)}
+ .wireInline .benchPorts{display:flex}
+ .wireBig .benchBoard,.wireBig .backToBuild span{display:none}
+ .wireBig .benchTitle{flex:1;justify-content:space-between}
+ .benchTitle b{font-size:13px}
+ .benchTools,.benchStrip{padding:7px;gap:3px;justify-content:center}
+ .benchTools>button{padding-inline:6px}
+ .benchTools>button svg,.benchTools .modelDrag button svg{display:none}
+ .benchTools .modelDrag button,.benchTools>button{padding:5px 6px;min-height:32px}
+ .benchTools [data-bench=labels]{display:flex}
+ .benchZoom{margin-left:0}
+ .benchZoom .readZoom{width:42px;font-size:13px}
+ .benchZoom button{width:29px}
+ .benchActions,.benchReading{padding:11px 12px}
+ .benchTicks{margin:0 0 3px}
+ .benchProgress button{font-size:14px;padding-inline:7px}
+ .benchProgress{gap:5px}
+ .benchKind{font-size:17px;margin-bottom:10px}
+ .benchProgress b{font-size:15px}
+ .benchPorts button{padding-block:7px}
+ .benchSource{margin-bottom:10px}
+}
+@media(max-width:385px){
+ .benchTools [data-bench=front]{display:none}
+ .benchProgress button svg{display:none}
+ .benchTools,.benchStrip{padding-inline:3px}
+ .benchModes button{padding-inline:8px}
+}
+@media(max-height:530px) and (min-width:851px){
+ .wireBig .benchInfo{display:block;overflow:auto}
+ .wireBig .benchReading{overflow:visible}
+}
+.wireLab [hidden]{display:none!important}
+.wireLab .benchTools .modelDrag{border-color:var(--wline);background:#101216}
+.wireLab .benchTools .modelDrag button{color:var(--wsub)}
+.wireLab .benchTools .modelDrag button[aria-pressed=true]{background:#1d3836;color:var(--wlink)}
+.benchTools .readZoom{font-variant-numeric:tabular-nums;text-align:center}
+.wireLab .benchStrip{gap:9px;border-top:1px solid #ffffff0c;background:#0f1215fa;flex-wrap:wrap}
+.benchGuide{font-size:13px;line-height:1.4}
+.wireLab [data-bench=power]{min-height:38px;border:1px solid #3c736a;border-radius:9px;background:#152d2b;color:var(--wlink);padding:7px 12px;font-weight:680;gap:6px;white-space:nowrap}
+.wireLab [data-bench=power]:disabled{opacity:1;background:#191e22;border-color:#31383f;color:#919da7}
+.wireLab [data-bench=power]:not(:disabled):hover{background:#234a43}
+.wireLab [data-bench=power][aria-pressed=true]{background:var(--wlink);border-color:var(--wlink);color:#0c1916}
+.wireLab [data-bench=power][aria-pressed=true]:hover{background:#a0f5e4}
+.wireLab[data-powered=true] :is(.benchActions,.benchNotice,.benchQuiz,.benchList,.benchSource){display:none}
+.wireLab[data-powered=true] .benchGuide{color:var(--wlink)}
+.wireLab[data-powered=true] .benchExplain:not(:empty){margin-top:14px}
+.benchLiveTop,.benchTestActions,.benchInputs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.benchLiveTop{justify-content:space-between;min-height:34px}
+.benchLiveTop b{display:flex;align-items:center;gap:9px;font-size:17px;letter-spacing:.015em}
+.benchLiveTop b:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--wlink);box-shadow:0 0 10px #83ebd557}
+.wireLab .benchLiveTop button{font-size:13px;color:var(--wsub);border:1px solid var(--wline);border-radius:7px;min-height:32px;padding:5px 10px}
+.benchLiveDisplay{display:grid;place-items:center;margin:14px 0;border:1px solid #39424b;border-radius:12px;background:#061016;overflow:hidden;min-height:108px}
+.wireLab .benchLiveDisplay canvas{display:block;width:100%;height:auto;max-width:290px;aspect-ratio:2}
+.benchInputs{gap:5px;border-radius:10px;background:#0d1014;padding:4px;border:1px solid var(--wline)}
+.wireLab .benchInputs button{flex:1 1 auto;min-height:36px;padding:6px 9px;border-radius:6px;color:#c4ccd5}
+.wireLab .benchInputs button[aria-pressed=true]{background:#25423f;color:#9ff6e4}
+.wireLab .benchInputs button:hover,.wireLab .benchLiveTop button:hover{color:#fff}
+.benchResponse{margin:18px 0 14px}
+.benchResponse strong{font-weight:650;font-size:18px}
+.benchFocus{font-size:14px;color:var(--wlink);line-height:1.65;overflow-wrap:anywhere}
+.benchTestActions{margin-top:20px}
+.wireLab .benchTestActions button{border:1px solid var(--wline);background:var(--wtile);color:var(--wtext);border-radius:9px;min-height:40px;flex:1;padding:7px}
+.wireLab .benchTestActions [data-bench=next-stage]{flex:1.25;background:var(--wa);color:#141617;border-color:var(--wa);font-weight:660}
+.benchLive small{display:block;margin-top:12px;font-size:13px;color:var(--wsub);line-height:1.6}
+.wireLab .benchQuiz{margin:16px 0 0;font-size:15px}
+.benchQuiz summary{padding:10px 0;color:var(--wlink);font-weight:600;cursor:pointer}
+.wireLab .benchQuiz button{border:1px solid var(--wline);padding:9px 11px;min-height:38px;width:100%;border-radius:8px;background:var(--wtile);margin-top:9px;color:var(--wtext);justify-content:flex-start;text-align:left}
+.wireLab .benchQuiz [data-check-wire]:hover{border-color:var(--wsub)}
+.wireLab .benchQuiz button[data-correct=true]{border-color:var(--wlink);background:#193631;color:var(--wlink)}
+.wireLab .benchQuiz button[data-correct=false]{border-color:var(--wa);background:#332c1b;color:#ffe0a0}
+.wireLab .benchQuiz [role=status]{font-size:14px;line-height:1.65;margin-top:12px;color:#d6dde2}
+.wireLab .benchQuiz [role=status]:empty{margin:0}
+.wireLab .benchQuiz [role=status] button{border:0;background:transparent;color:var(--wlink);padding:6px 0;margin:0;min-height:32px}
+.benchQuiz+.benchList{margin-top:5px}
+@media(min-width:720px){
+ .wireInline .benchLive{display:grid;grid-template-columns:minmax(192px,36%) 1fr;align-items:start;column-gap:22px}
+ .wireInline .benchLiveTop,.wireInline .benchLive small{grid-column:1/-1}
+ .wireInline .benchLiveDisplay{grid-column:1;grid-row:2/5;align-self:stretch}
+ .wireInline .benchInputs{margin-top:14px}
+ .wireInline .benchTestActions{grid-column:2}
+}
+@media(max-width:610px){
+ .wireLab .benchStrip{padding:6px 8px;justify-content:space-between;gap:5px}
+ .wireLab .benchStrip .benchModes{gap:0}
+ .wireLab .benchStrip .benchModes button{font-size:13px;min-height:33px;padding:5px 7px}
+ .wireLab .benchStrip [data-bench=power]{font-size:13px;padding:5px 8px}
+ .wireLab .benchLiveDisplay{margin:8px 0;min-height:78px}
+ .wireLab .benchLiveDisplay canvas{max-width:210px}
+ .benchResponse{margin:12px 0}
+ .wireLab .benchReading .benchResponse p{font-size:15px}
+ .wireLab .benchStrip .benchGuide{display:none}
+ .wireLab .benchLive .benchInputs button{padding-inline:6px}
+}
+@media(max-width:385px){
+ .wireLab .benchStrip{padding-inline:5px}
+ .wireLab .benchStrip [data-bench=power] svg{display:none}
+ .wireLab .benchStrip .benchModes button{padding-inline:5px}
+ .wireLab .benchStrip [data-bench=power]{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .wireLab *{transition:none!important;animation:none!important}
+}
+@media print{.wireLab,.wireEntry{display:none!important}}
