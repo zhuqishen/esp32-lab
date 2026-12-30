@@ -25,6 +25,9 @@
 @keyframes coverBalance{0%,20%,100%{transform:rotate(0deg)}52%,70%{transform:rotate(6deg)}}
 @keyframes coverBubble{0%,20%,100%{transform:translate(0,0)}52%,70%{transform:translate(-11px,7px)}}
 @keyframes coverReflection{0%,100%{opacity:.55;transform:translate(-5px,2px)}50%{opacity:1;transform:translate(4px,-3px)}}
+@keyframes coverNotify{0%,65%,100%{transform:translateY(0)}78%{transform:translateY(-4px)}}
+@keyframes coverPacket{0%{transform:none;opacity:0}12%,80%{opacity:1}100%{transform:translateX(78px);opacity:0}}
+@keyframes coverScanLine{0%,100%{transform:translateX(-62px)}48%{transform:translateX(70px)}}
 @keyframes coverBlink{0%,72%,100%{opacity:1}80%,91%{opacity:.2}}
 @keyframes coverSignal{0%,100%{opacity:.4}40%,62%{opacity:1}}
 @keyframes coverPulse{0%{transform:scale(.6);opacity:1}70%,100%{transform:scale(1.7);opacity:0}}
@@ -67,6 +70,9 @@
     & .ca-balance{animation:coverBalance 6s ease-in-out infinite}
     & .ca-bubble{animation:coverBubble 6s ease-in-out infinite}
     & .ca-reflection{animation:coverReflection 4s ease-in-out infinite}
+    & .ca-notify{animation:coverNotify 3s ease-in-out infinite}
+    & .ca-packet{animation:coverPacket 2s linear infinite}
+    & .ca-scanLine{animation:coverScanLine 5s ease-in-out infinite}
     & .ca-drive{animation:coverDrive 4s ease-in-out infinite}
     & .ca-trace{stroke-dasharray:96 20;animation:coverTrace 5s linear infinite}
   }

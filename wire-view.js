@@ -54,7 +54,7 @@ function wirePane(id,large=false){
       <div class="benchResponse" role="status" aria-atomic="true"><strong></strong><p></p></div>
       <div class="benchFocus"></div>
       <div class="benchTestActions">${ctl('leave','断电检查')}${ctl('next-stage','去操作步骤',ic('next',15))}</div>
-      <small>亮点标出相关信号线，速度仅作示意。演示使用预设输入，不读取设备，也不验证实物接线。</small>
+      <small>${wireCoexist(id)?'实线是唯一的 USB 接线，两条虚线表示无线业务。1/s 表示计划每秒一次，WAIT 表示客户端还未启动，OFF 表示该项关闭。亮点只演示业务节奏，不连接设备或生成测量结果。':'亮点标出相关信号线，速度仅作示意。演示使用预设输入，不读取设备，也不验证实物接线。'}</small>
      </section>
      <div class="benchExplain" aria-live="polite"></div>
      <div class="benchNotice"></div>
@@ -74,7 +74,7 @@ function showWireLab(id,n){
 }
 function mountWiring(id,large=false,n){
  const root=$('.wireLab'),stage=root.querySelector('.benchStage'),get=s=>root.querySelector(s)
- const k=boardFor(id),scene=createWireScene(id,get('.benchGlass'))
+ const k=boardFor(id),scene=createWireScene(id,get('.benchGlass')),coexist=wireCoexist(id)
  const model=createBoardModel(k,stage,onHit,false,scene)
  const {lines,ports,items}=scene
  const last=lines.length-1
@@ -121,7 +121,7 @@ function mountWiring(id,large=false,n){
    })
    get('.benchResponse strong').textContent=sample.title
    get('.benchResponse p').textContent=sample.why
-   get('.benchFocus').textContent='观察线路 · '+sample.net.map(k=>{
+   get('.benchFocus').textContent=(coexist?'当前演示 · ':'观察线路 · ')+sample.net.map(k=>{
     const port=ports.get(k)
     return port.module?port.owner+' '+port.label:port.label
    }).join('、')
@@ -175,7 +175,7 @@ function mountWiring(id,large=false,n){
    if(p.component)guide=portGuide(k,p.component)||componentGuide(k,p.component)
    if(p.p&&p.p[4]!=null)content=`${p.h} 的第 ${p.p[0]} 脚，板上印着 ${p.p[1]}。程序里的 GPIO 编号为 ${p.p[4]}。${guide.title}。`
    else if(guide)content=guide.summary
-   else content=wirePortInfo(p)
+   else content=wirePortInfo(p,id)
    const target=pinPath(p)
    const links=p.bus?ports.get(p.bus).links:p.links
    const elsewhere=links?.filter(j=>j!==i)||[]
@@ -195,7 +195,9 @@ function mountWiring(id,large=false,n){
     return
    }
    const virtual=['internal','radio'].includes(l.kind)
-   const alert=virtual?'虚线表示'+(l.kind==='radio'?'无线通信，无需加接导线。':'板上已有的连接，无需外接导线。'):l.kind==='swap'?'先拔下上一步的线，再换到图示接口。':l.kind==='usb'?'确认电源和地线没有接反、相邻针脚没有短接，再通电。':'接线前拔掉 USB 和外部电源。交叉的线只有在标记的接点才相连。'
+   let alert
+   if(coexist)alert=virtual?'断电核对。两条虚线共用板载天线，无需加线或另接天线。':'检查左侧 UART 和数据线。图中只有这一根实线，排针和另一 USB 口留空。'
+   else alert=virtual?'虚线表示'+(l.kind==='radio'?'无线通信，无需加接导线。':'板上已有的连接，无需外接导线。'):l.kind==='swap'?'先拔下上一步的线，再换到图示接口。':l.kind==='usb'?'确认电源和地线没有接反、相邻针脚没有短接，再通电。':'接线前拔掉 USB 和外部电源。交叉的线只有在标记的接点才相连。'
    get('.benchNotice').textContent=l.insert?'断电操作。弧线指示元件脚要插入的孔位，把裸脚直接插到该孔即可，无需另接跳线。':alert
    get('.benchExplain').innerHTML=`${p&&!used?inspect(p):''}<div class="benchKind"><span>${esc(l.category)}</span>${esc(l.title)}</div>
     <div class="benchPorts">${endpoint(l.a,1)}${endpoint(l.b,2)}</div>
@@ -223,7 +225,7 @@ function mountWiring(id,large=false,n){
    button('power').lastChild.textContent=powered?'模拟断电':'模拟通电'
    button('power').setAttribute('aria-pressed',String(powered))
    button('power').title=powered?'关闭教学演示':ready?'查看预设信号与输出':'完成逐步接线或选择完整接线'
-   get('.benchGuide').textContent=powered?'已通电 · 亮点表示信号':ready?'已断电 · 可模拟通电':'断电接线 · 完成后可通电'
+   get('.benchGuide').textContent=powered?(coexist?'模拟运行 · 亮点仅示意业务':'已通电 · 亮点表示信号'):ready?'已断电 · 可模拟通电':'断电接线 · 完成后可通电'
    wireResume.set(id,i)
    if(large){
     try{history.replaceState(null,'','#'+wirePath(id,i))}catch{}
@@ -256,13 +258,14 @@ function mountWiring(id,large=false,n){
   stop()
   if(key.startsWith('line:')){
     const l=lines[Number(key.slice(5))]
-    if(powered)inspectEnd(l.a.key,false)
+    if(powered)inspectEnd(coexist&&l.kind==='radio'?l.b.key:l.a.key,false)
     else move(l.index)
   }
   else if(key.startsWith('module:')){
    const m=items.find(o=>o.uid===key.slice(7))
    const matches=lines.flatMap(l=>[l.a,l.b]).filter(p=>p.module===m)
-   const p=matches.find(p=>p.links.includes(i))||matches[0]
+   const linked=powered&&coexist&&matches.find(p=>trials[activeTrial].net.includes(p.key))
+   const p=linked||matches.find(p=>p.links.includes(i))||matches[0]
    if(p)inspectEnd(p.key,false)
    model.frame({left:m.x-2,right:m.x+m.w+2,top:m.y-2,bottom:m.y+m.h+2})
   }else inspectEnd(key,true)
@@ -326,8 +329,13 @@ function mountWiring(id,large=false,n){
  }
 }
 
-function wirePortInfo(p){
+function wirePortInfo(p,id){
  const type=p.module?.type,key=p.key.split('.')[1]
+ if(wireCoexist(id)){
+  if(p.key==='phone.ble')return '自己的手机或电脑订阅这块 S3 的 BLE 通知。只建立蓝牙连接不会开始接收序号，还要为通知特征开启订阅。'
+  if(p.key==='pc.wifi')return '电脑通过自家局域网访问 S3 的网页。虚线包括经路由器转发的路径。可同时打开串口监视器和浏览器，网页请求不走串口。'
+  if(p.key==='pc.usb')return '此处接电脑的数据口，另一端接 S3 左侧 Micro-B。串口选 115200。重启后输入一个模式字母，切换模式前再次重启。'
+ }
  const common={vcc:'模块的供电正端。这里选用支持 3.3 V 供电与逻辑的版本。',vin:'模块的电源输入，按清单选择支持 3.3 V 的版本。',gnd:'模块电源的回流端。与主控共地后，双方判断高低电平才有共同的参照。',sda:'I²C 数据线。主控发送地址和命令，模块也通过这根线应答。用程序中配置为 SDA 的引脚。',scl:'I²C 时钟线。主控用它安排读写节奏，不能和 SDA 对调。'}
  const roles={
   mpu:{ad0:'地址选择脚。拉低后 MPU6050 使用七位地址 0x68，程序需要按同一地址访问。'},
@@ -353,6 +361,21 @@ function wirePortInfo(p){
 
 // Explicit test inputs mirror the sketch examples. The animated path indicates a
 // relevant signal, not voltage, current direction, timing or a hardware measurement.
+function wireCoexistTrials(id){
+ const ble=id==='blelab'
+ const blue=['B 仅蓝牙','B · 只订阅蓝牙通知','phone.ble','B','复位后发送 B。按串口 BOARD 后的编号选自己的板，订阅 Notify。看到 BLE SUBSCRIBED 后检查每秒一条的序号，收满 30 格。Wi-Fi 关闭。']
+ const wifi=['W 仅 Wi-Fi','W · 只访问板载网页','pc.wifi','W','复位后发送 W。S3 以 STA 模式接入自家 2.4 GHz 网络。用同一局域网的电脑打开串口 WEB 后的地址，保持唯一的采样页在前台，每秒一次请求。满 30 次后暂停并保存 CSV。蓝牙关闭。']
+ const waiting=ble?
+  ['C 先开网页','C · 等待蓝牙订阅','pc.wifi','C','保存 B 轮并停止订阅，复位后发 C。先用电脑打开串口 WEB 后的地址，确认采样计数每秒增加。只连上路由器还不够。确认网页在运行后，再订阅本板的蓝牙通知。']:
+  ['C 先订阅','C · 等待网页采样','phone.ble','C','保存 W 轮并关闭网页，复位后发 C。先订阅同一块板的 BLE 通知，确认收到几条序号。仅打开蓝牙还不够。保持订阅，再用电脑打开本轮的板载网址。']
+ const together=['C 两项已开','C · 通知和请求各每秒一次','phone.ble pc.wifi','C',ble?
+  '保持手机订阅和电脑采样。确认 C 轮通知第三列的网页计数持续增加，再对比 B 和 C 各 30 格的缺号数。接收端也会影响结果，不能用差值断言有干扰。':
+  '保持蓝牙订阅和网页采样。检查 C 轮 CSV 的 ble 列持续增长，再对比 W 和 C 各 30 次的中位数、P95 和超时次数。网络与浏览器也会影响结果，不能用差值断言有干扰。']
+ return [
+  ['串口待选','等待串口命令 · 115200','@uart','?', '将串口监视器设为 115200，按 EN 复位，看到 READY 后发一个大写字母。B 只开蓝牙，W 只开 Wi-Fi，C 两项都开。'+(ble?'本实验对比 B 和 C。':'本实验对比 W 和 C。')+'切换模式前要重启。'],
+  ...(ble?[blue,wifi]:[wifi,blue]),waiting,together
+ ]
+}
 function wireTrials(id){
  const red='#ff655c',green='#68e9a1',blue='#64acff',amber='#ffb655'
  const examples={
@@ -496,12 +519,15 @@ function wireTrials(id){
    ['开门 30 秒','压电片响两声','door.a J3-8','ALERT','门磁断开，输入变高。持续 30 秒后本地发出两声提醒，波纹表示提示音。']
   ]
  }
- return examples[id].map(([action,title,net,readout,why,color,duration,next],index)=>({action,title,net:net.split(' '),readout,why,color,index,duration,next}))
+ const samples=wireCoexist(id)?wireCoexistTrials(id):examples[id]
+ return samples.map(([action,title,net,readout,why,color,duration,next],index)=>({action,title,net:net.split(' '),readout,why,color,index,duration,next}))
 }
 
 // One diagnostic question per circuit family, with a link back to the exact contact.
 function wireFault(id){
  const byType={
+  blelab:['数据线接在右侧 USB 口，115200 串口没有模式提示。先检查什么？','断电改接左侧 UART 口','在排针另接供电','左侧 Micro-B 经 USB 转串口芯片连接程序使用的 UART。用可传数据的线接电脑，选择新出现的端口并重启。只需要这一路供电。','@uart'],
+  wifilab:['串口已经显示网页地址，电脑却只插了 USB，没有接入局域网。怎样访问？','电脑加入同一局域网','再插一根 USB 数据线','板载网页由 S3 通过 Wi-Fi 提供。电脑须能经自家局域网访问 S3，USB 只负责供电、烧录与串口。不要为了网页访问多接一根线。','pc.wifi'],
   linkmeter:['网络连接正常，清零键却一直读低。哪里容易接错？','按钮两脚在同一排','OLED 用了 3.3 V 供电','若两只脚落在同一导通排，GPIO6 将一直接地。断电后将两脚分排，复核第一排接 GPIO6、第三排接地。','key.a'],
   lens:['复位后不运行，发现 BOOT 一直被压住。如何恢复？','松开 BOOT 再复位','一直按住等灯亮','BOOT 接到启动配置脚 GPIO0，上电时拉低可能进入下载模式。启动后才用它切换红灯。','@boot'],
   recorder:['红灯正常，录音却没有声音，麦克风 L/R 接到了 3V3。怎么改？','断电后把 L/R 改接地','把数据线串入 100 kΩ','程序读取左声道，L/R 接高会选中右声道。改接公共地，再确认 SD 直接连 GPIO6，下拉电阻接在 SD 与地之间。','mic.lr'],

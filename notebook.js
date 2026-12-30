@@ -38,11 +38,11 @@ function historyLink(id){
 }
 function discovery(){
   const recent=lessonHistory('recent').find(id=>!buildProgress(id).finished)
-  const ideas=['recorder','lens','linkmeter']
+  const ideas=['blelab','wifilab','linkmeter']
   return `<div class="disc">
     ${recent?`<div class="carry">${ic('clock',18)} <span>上次在做</span><a href="${historyLink(recent)}">${esc(PROJECTS[recent].title)}</a><a href="#saved">我的实验室</a></div>`:''}
     <section aria-label="精选项目">
-      <div class="discHead"><h2>新上架的实用工具</h2><a href="#projects">${ic('grid',16)}全部 ${projectIds.length} 个项目</a></div>
+      <div class="discHead"><h2>无线通信实验</h2><a href="#projects">${ic('grid',16)}全部 ${projectIds.length} 个项目</a></div>
       <div class="cards projects">${ideas.map(id=>card(id,true)).join('')}</div>
     </section>
     <section aria-label="开发板选型">

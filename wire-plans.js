@@ -70,7 +70,21 @@
     wire('J1-13','bread.c','采样分压后的电压','将 GPIO3 接第三排空孔。程序用这个 ADC1_CH3 输入对中点电压采样并求平均。接到第二排会绕过分压，接到第四排只会读到接近零。')
   ];
 
+  // A single cable powers the S3 and carries UART. The dashed paths describe the two clients.
+  const coexist = (ble) => {
+    const notify=wire('@antenna','phone.ble','核对蓝牙订阅端','先断电，正面朝上、USB 口朝下。板顶是内置天线，排针全部留空。虚线表示自己的手机或电脑订阅这块板的 BLE 通知。'+(ble?'B 和 C 两轮都要订阅，每秒一条序号。C 轮先让网页开始采样，再订阅。':'W 轮不启用蓝牙。C 轮先订阅，确认收到每秒一条的序号后再开网页。'),'radio');
+    const http=wire('@antenna','pc.wifi','核对局域网网页端','断电时确认板载天线周围无遮挡。S3 使用 2.4 GHz Wi-Fi，虚线表示经自家路由器访问板载网页。浏览器可开在接串口的电脑上。网页不走 USB。'+(ble?'B 轮不启用 Wi-Fi。C 轮要启动每秒一次的网页请求。':'W 和 C 两轮都用同一设备发起每秒一次的普通网页请求。'),'radio');
+    return {
+      modules:{phone:phone(),pc:['pc','电脑']},
+      steps:[
+        ...(ble?[notify,http]:[http,notify]),
+        usb('确认 S3 v1.1 N16R8 排针没有跳线，只用一根 Micro-B 数据线把底边左侧 UART 口接电脑，右口留空。供电和烧录共用此线。串口调到 115200，按 EN 复位，出现 READY 后发送大写 '+(ble?'B 仅开蓝牙':'W 仅开 Wi-Fi')+'，下一轮重启后输入 C 启用两项。','接唯一一根数据线')
+      ]
+    };
+  };
   window.WIRE_PLANS = {
+    blelab:coexist(true),
+    wifilab:coexist(false),
     esp32: plan({bread:bread(),r:['res','330 Ω'],led:['led','红色 LED']},[
       wire('r.a','bread.a','插入限流电阻','拔掉 USB。把 330 Ω 电阻的一只裸脚直接插到面包板第一排第 1 孔。接下来每排都选中央沟槽同一侧的五个相通孔。'),
       wire('r.b','bread.b','让电阻跨排','把电阻另一脚插进第二排第 1 孔，两脚之间必须隔开。电阻本体可竖放。若两脚在同一导通排，LED 就失去限流保护。'),

@@ -2,7 +2,7 @@
 function createWireScene(id,overlay){
  const k=boardFor(id),plan=WIRE_PLANS[id],items=[],ports=new Map(),lines=[]
  let powerLed,board,state,markers=[],targets=[],tracks=[],raf=0,started=0,amount=1,active=0,mode='steps',chosen='',labels=true
- const ctx=overlay.getContext('2d')
+ const ctx=overlay.getContext('2d'),coexist=wireCoexist(id)
  const clamp=(x,l,h)=>Math.max(l,Math.min(h,x))
  const colors={power:'#ff707a',ground:'#bfcde2',usb:'#91b6f8',swap:'#91b6f8',flex:'#ffbf65',radio:'#bd99ff',internal:'#7eb7ff'}
  const names={power:'供电',ground:'地线',usb:'USB 连接',swap:'更换接口',flex:'屏幕排线',radio:'无线通信',internal:'板内已接',signal:'信号线'}
@@ -51,7 +51,10 @@ function createWireScene(id,overlay){
     return y+height
    }
    const X=w+(dual?7:6)
-   if(id==='beat'){
+   if(coexist){
+    // Keep the Bluetooth client clear of the curved LAN path to the same computer.
+    stack(['phone'],X+3,3.2)
+   }else if(id==='beat'){
     row(['foil'],X,0,1.5);row(['bread','res','piezo'],X,6.9,2.5)
    }else if(['maze','level','equalizer','s3','recorder','rain'].includes(id)){
     stack(['bread','res'],X,3,4)
@@ -103,7 +106,7 @@ function createWireScene(id,overlay){
    for(const [a,b,why,kind='signal',title] of plan.steps){
     const from=resolve(a),to=resolve(b)
     const bus=from.bus||to.bus
-    const color=colors[kind]||netColors[bus]||signals[sig++%signals.length]
+    const color=b==='pc.wifi'?'#83ebd5':colors[kind]||netColors[bus]||signals[sig++%signals.length]
     if(bus)netColors[bus]=color
     const line={a:from,b:to,why,kind,title:title||names[kind],category:names[kind],color,index:lines.length}
     if(to.bus&&['key','res','led'].includes(from.module?.type)){
@@ -246,6 +249,7 @@ function createWireScene(id,overlay){
    const joint=(p,q)=>{
     const z=p.z+lift
     if(kind==='usb'||kind==='swap')return [p.x+(q.x-p.x)*.18,Math.max(a.y,b.y,board.h)+2.3,.7]
+    if(b.key==='pc.wifi')return p===a?[board.w+4,p.y+2,1.5]:[p.x-5,p.y-5,1.5]
     if(kind==='radio')return [p.x+(q.x-p.x)*.3,Math.min(p.y,q.y)-2,z]
     if(kind==='flex')return [p.x+(q.x-p.x)*.2,p.y,z]
     if(p.p&&!board.dual&&p.side===0&&kind!=='internal'){
@@ -296,7 +300,9 @@ function createWireScene(id,overlay){
     // Pulses emphasize the active path without implying current direction.
     const t=studio.reduced() ? .5 :(elapsed/1450+index*.12)%1
     ctx.shadowColor=color;ctx.shadowBlur=9
-    for(const u of [t,1-t]){
+    // Only the scheduled client action is shown. A reply or a successful delivery is never assumed.
+    const client=coexist&&kind==='radio',phase=studio.reduced() ? .5 : (elapsed%1000)/1000
+    for(const u of client?[line.b.key==='pc.wifi'?1-phase:phase]:[t,1-t]){
      const [px,py]=path[Math.round(u*64)]
      dot(px,py,clamp(weight*.82,3,6),'#f5fffc',color,1.5)
     }
@@ -341,7 +347,8 @@ function createWireScene(id,overlay){
     const physicalSize=clamp(unit*.5,6,21)
     if(p.p||p.links)targets.push({x,y,r:p.links?Math.max(11,physicalSize):physicalSize,p})
     if(high.includes(p)||!p.links||p.key==='@rgb'&&sample)continue
-    const used=lit.has(p.key),color=used?lines[p.links.find(i=>shown.includes(lines[i]))??p.links[0]].color:'#d2e4f5'
+    const used=lit.has(p.key),link=sample&&p.links.find(i=>selectedNets.has(i))
+    const color=used?lines[link??p.links.find(i=>shown.includes(lines[i]))??p.links[0]].color:'#d2e4f5'
     const r=clamp(unit*.24,2.6,9)
     dot(x,y,r+1.6,'#101b29a6','#080e1bbc',1.3)
     dot(x,y,r,used?color:null,color,used?1:1.1)

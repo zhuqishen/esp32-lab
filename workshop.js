@@ -1,11 +1,12 @@
 const topics={
+ '无线实验':['blelab','wifilab','linkmeter'],
  '实用工具':['recorder','lens','linkmeter','level','drybox','radar','finder','focus','s2','s31','c5'],
  '音乐声音':['recorder','beat','equalizer','s3'],
  '智能家居':['drybox','linkmeter','fridge','rain','climate','c6','esp32','parking'],
  '创意桌面':['postcard','sketch','c3','c61'],
  '互动游戏':['maze','race','p4','h2','c2']
 }
-const projectIds=['recorder','lens','linkmeter','level','drybox','postcard','beat','maze','climate','equalizer','fridge','radar','sketch','finder','race','focus','rain','parking','s3','c3','esp32','c6','h2','s2','c2','p4','c5','s31','c61'].filter(k=>PROJECTS[k])
+const projectIds=['blelab','wifilab','recorder','lens','linkmeter','level','drybox','postcard','beat','maze','climate','equalizer','fridge','radar','sketch','finder','race','focus','rain','parking','s3','c3','esp32','c6','h2','s2','c2','p4','c5','s31','c61'].filter(k=>PROJECTS[k])
 const boardFor=id=>PROJECTS[id].board||id
 const projectsFor=k=>projectIds.filter(id=>boardFor(id)===k)
 const topicsFor=k=>Object.keys(topics).filter(t=>topics[t].includes(k))

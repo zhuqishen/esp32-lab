@@ -178,7 +178,53 @@
     const detail=(x,y,w,s,c)=>at(x,y,R(0,0,w,26,6,'#101b27','#485d70')+T(w/2,18,s,15,c));
     const pulse=(x,y,c)=>at(x,y,anim('pulse',C(0,0,15,'none',c,2))+C(0,0,6,c)+C(-1,-1,2,paper));
     Object.assign(palettes,{linkmeter:mint,lens:'#ff5544',recorder:pink,level:gold,drybox:ice});
+    Object.assign(palettes,{blelab:'#8979fa',wifilab:'#51d9bb'});
+    // Both experiments share one S3 board. The two Micro-B shells are visible at the lower edge.
+    const labBoard=(x,y,tint,s,angle)=>at(x,y,
+      frame(0,0,67,128,5,'#152734','#536e82',4)+
+      many(2,i=>g('translate('+(5+57*i)+' 6) rotate(90)',posts(0,0,20,6.1,2.58)))+
+      many(4,i=>L(`M${13+i*3} 98v${-11-i*6}l7-7h25v-15`,'#304b5e',1))+
+      R(14,-4,39,59,2,'#091a27','#567383')+L('M17-1v9h5v-8h5v8h5v-8h5v8h5v-8h7v9',brass,1.6)+
+      R(15,11,37,42,2,satin,'#526679')+R(17,13,33,38,1,'none','#e9f0f6')+
+      T(33.5,28,'ESP32',7.6,'#203442')+T(33.5,38,'S3',8,'#203442')+ladder(21,45,6,'#587084',4.5)+
+      chip(20,69,17,17)+chip(41,74,11,9)+
+      many(5,i=>R(11,60+i*5,6,3,.5,satin)+R(12.5,60+i*5,3,3,0,i%2?'#b99971':ink))+
+      R(41,59,8,8,1.4,'#eff5f1')+anim('blink',halo(45,63,25,25,tint)+C(45,63,3.5,tint))+
+      many(2,i=>at(13+i*25,95,R(3,-1,10,10,1,satin)+C(8,4,3.5,ink)+R(0,15,17,16,2,satin)+R(2,26,13,4,1,ink)))+
+      R(5,118,5,5,1,brass)+R(56,118,5,5,1,brass),s,angle);
     const projects={
+      blelab(){
+        const violet='#a99bff';
+        const payload=at(40,43,C(0,0,22,paint(['#5a56c9','#1765c2'],3))+
+          L('M-9-8L8 6 0 14V-14L8-6-9 8',paper,3.2));
+        const seq=at(10,76,T(30,0,'BLE',11,ice)+
+          many(4,i=>at(15*i,9,R(0,0,13,22,3,i===2?'#30273f':'#263a62',i===2?pink:violet,.9)+
+          anim('signal',T(6.5,15,i===2?'?':i+1,12,i===2?pink:ice),-.21*i))));
+        const blocks=many(4,i=>at(116+27*i,104,
+          i===2 ? '<g stroke-dasharray="3 3">'+R(0,-11,22,22,4,'#271932',pink,1.4)+'</g>'+T(11,5,'?',14,pink) :
+          anim('notify',R(0,-11,22,22,4,paint(['#7069d0','#344f92'],3),'#b1c4ff')+T(11,5,i+1,14),-.3*i)));
+        return halo(247,95,106,99,'#7366ff')+
+          wire('M67 164Q69 193 38 190L14 189','#6876a6',5)+
+          labBoard(26,37,violet,1.1,-7)+
+          phone(244,23,payload+seq,1.13,6)+blocks+
+          at(163,66,g('rotate(-90)',arc(0,0,'#9ac1ff')),.96)+
+          L('M121 135h85l-6 6m6-6-6-6','#848ddd',2.5)+anim('packet',C(126,135,3.6,whiteInk));
+      },
+      wifilab(){
+        const water='#53e4b5';
+        const timing=at(133,55,frame(0,0,179,105,9,slate)+R(6,6,167,92,5,glass)+
+          T(38,28,'Wi-Fi',15,mint)+T(151,28,'ms',14,'#b8cec9')+
+          many(4,i=>L('M16 '+(38+14*i)+'h148','#284453',1))+
+          many(8,i=>L('M'+(18+20*i)+' 38v42','#274553',.85))+
+          anim('trace',L('M16 71l16-2 9-8 12 5 11-5 15 4 7-19 8 22 14 4 11-8 9 6 13-6 6 4 13-9',water,2.8))+
+          anim('scanLine',L('M85 36v47',ice,1.5)+C(85,49,3.6,ice))+
+          P('M0 105h179l14 13H-14Z',satin)+R(-14,118,207,4,2,'#75879a')+R(72,109,35,6,2,'#445469'));
+        return wire('M66 163Q66 187 106 187T165 165','#488c86',4)+
+          labBoard(35,45,water,1.03,-4)+timing+
+          at(149,42,C(0,0,3.8,water)+many(3,i=>anim('signal',L(`M-${9+i*8} -${9+i*6}q${9+i*8} -${9+i*8} ${18+i*16} 0`,water,3.5),-i*.25)))+
+          at(111,104,anim('signal',L('M-2-10h17l-5-5m5 5-5 5',mint,2.4))+
+          anim('signal',L('M15 9H-2l5-5m-5 5 5 5',ice,2.4),-.9));
+      },
       linkmeter(){
         const stats=T(80,30,'−62 dBm',29,ice)+T(80,50,'AVG −65  MIN −72',12,ice)+
           T(80,69,'DROPS 2   OFF 8s',13,ice);

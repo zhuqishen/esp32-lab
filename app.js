@@ -217,7 +217,7 @@ function project(k){
  const id='project/'+k
  const owned=read('have'+k)??(shelf.owned?[0]:[])
  app.innerHTML=crumb('projects','实战项目',name(chipId))+`<div class="chipHead projectHead"><div><div class="titleRow"><h1>${esc(p.title)}</h1>${mark(id)}</div><p>${esc(p.summary)}</p>${tags([name(chipId),p.level,p.time,p.stack])}<div class="projectLinks">${wireEntry(k)}<a class="marketEntry" href="#${id}/market" data-act="jump" data-v="part0">${ic('bag',17)}采购清单 <span id="marketPreview">${cost(p,owned)}</span></a></div></div><div class="projectPoster">${window.coverArt?.(k)||projectArt(k)}</div></div>
- <div class="reading"><aside class="toc"><b>制作流程</b>${['采购清单','3D 接线','操作步骤','示例代码','验收与排错','资料来源'].map((t,i)=>`<button data-act="jump" data-v="part${i}">${t}</button>`).join('')}<hr>${btn('chip/'+chipId+'/pins','引脚详解','pin')}${btn('chip/'+chipId+'/lab','同板项目','layers')}${btn('guide/setup','环境配置','book')}<button data-act="print">打印教程</button></aside><div class="prose">
+ <div class="reading"><aside class="toc"><b>制作流程</b>${['blelab','wifilab'].includes(k)?'<button data-act="jump" data-v="radioBench">实测工作台</button>':''}${['采购清单','3D 接线','操作步骤','示例代码','验收与排错','资料来源'].map((t,i)=>`<button data-act="jump" data-v="part${i}">${t}</button>`).join('')}<hr>${btn('chip/'+chipId+'/pins','引脚详解','pin')}${btn('chip/'+chipId+'/lab','同板项目','layers')}${btn('guide/setup','环境配置','book')}<button data-act="print">打印教程</button></aside><div class="prose">
  ${p.board?tryProject(k):demo(k)||experimentDemo(k)}${marketSheet(k,p,b,owned)}
  <section id="part1" class="paper"><h2>接线图解</h2><p>先断电，再按实物丝印核对。点击模型引脚或下方两个端点可放大查看用途。</p>${wirePane(k)}<h3>接线速查</h3>${wiring(k)}${btn('chip/'+chipId+'/pins','核对排针位置','pin')}</section>
  <section id="part2" class="paper"><div class="titleRow"><h2>操作步骤</h2><b id="count">${done.length} / ${p.steps.length}</b></div><progress value="${done.length}" max="${p.steps.length}"></progress>
@@ -279,7 +279,7 @@ function search(){
 function openSearch(){$('#q').value='';search();finder.showModal();$('#q').focus()}
 $('#q').oninput=search;$('#search').onclick=openSearch
 document.addEventListener('keydown',e=>{
- if(!finder.open&&(e.key=='/'||((e.ctrlKey||e.metaKey)&&e.key=='k'))&&e.target.nodeName!='INPUT'){e.preventDefault();openSearch()}
+ if(!finder.open&&(e.key=='/'||((e.ctrlKey||e.metaKey)&&e.key=='k'))&&!['TEXTAREA','INPUT'].includes(e.target.nodeName)){e.preventDefault();openSearch()}
  else if(finder.open&&e.key=='Enter'&&e.target===$('#q'))$('#results a')?.click()
 })
 function download(n,s){

@@ -1,0 +1,73 @@
+.makerTrial.coLab{--co:#a6b9ff;--mint:#74e2cb;--muted:#b1c2d5;--edge:#304252;background:radial-gradient(ellipse at 0 0,#1a2946,transparent 62%),#101a24;border-color:var(--edge);color:#f2f8ff;padding:20px 24px;container:coex / inline-size}
+.coLab.wifilab{--co:#7fd5ff;background:radial-gradient(ellipse at 0 0,#123441,transparent 65%),#101a24}
+.coLab .tryHost{max-width:none;font-size:14px;margin:14px 0 0;line-height:1.65}
+.coLab .tryLabel{color:var(--muted);font-size:13px}
+.coLab .tryLabel i{background:var(--co)}
+.coLab :is(.coRow,.coControls,.coTop,.coBottom){display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.coLab .coTop h2{font-size:clamp(20px,4cqw,25px);color:#f5f8ff;letter-spacing:.01em;margin:0;line-height:1.45}
+.coLab a,.coLab button{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:580;color:var(--co);text-decoration:none;font-size:14px;line-height:1.55}
+.coLab a:hover{text-decoration:underline}
+.coIntro{color:#d1deeb;margin-top:8px;max-width:54em}
+.coLab .coControls{justify-content:flex-start;margin:16px 0}
+.coLab button{padding:8px 14px;border-radius:9px;border:1px solid #415369;color:#e3eeff;background:#243447;cursor:pointer}
+.coLab button:is([data-run],[data-file],[data-import]){background:var(--co);border-color:transparent;color:#0a1525}
+.coLab button:hover:enabled{filter:brightness(1.18)}
+.coLab button:disabled{opacity:.55;cursor:default}
+.coLab button[data-clear]{background:none;border-color:transparent;color:var(--muted);padding-inline:4px;margin-left:auto}
+.coLab [hidden]{display:none!important}
+.coLab [data-link]{font-size:13px;color:var(--mint)}
+.coLab [data-link]:empty{display:none}
+.coLab .coInput{border:1px solid var(--edge);background:#0d151e;padding:14px;margin:0 0 16px;border-radius:12px}
+.coInput label{display:block;margin:0 0 12px;color:var(--muted)}
+.coLab :is(textarea,input[type=text]){background:#121f2c;box-sizing:border-box;border:1px solid #435772;border-radius:7px;padding:8px 10px;color:#e9f2ff;font:15px/1.5 ui-monospace,monospace}
+.coLab textarea{display:block;width:100%;margin-top:6px;resize:vertical}
+.coLab input[type=text]{margin-left:8px;width:9em;text-transform:uppercase}
+.coLab :is(button,a,textarea,input):focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.coGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.coLab .coCard{margin:0;border:1px solid var(--edge);padding:15px 16px 10px;background:linear-gradient(135deg,#15233466,transparent),#0b141e;border-radius:14px;min-width:0;--signal:var(--co)}
+.coCard.coBoth{--signal:var(--mint)}
+.coRow,.coRead,.coDiff,.coBars{font-variant-numeric:tabular-nums}
+.coRow{font-size:13px;color:var(--muted)}
+.coRow strong{font-size:15px;color:#ecf2ff;display:flex;align-items:center;gap:8px}
+.coRow strong b{color:var(--signal);background:color-mix(in srgb,var(--signal) 13%,transparent);border:1px solid color-mix(in srgb,var(--signal) 32%,transparent);display:inline-grid;place-items:center;border-radius:8px;width:27px;height:27px;font:650 15px ui-monospace,monospace}
+.coRead{display:flex;align-items:baseline;gap:6px;margin:11px 0;color:var(--muted);font-size:13px}
+.coRead b{font-size:30px;color:#fff;line-height:1.25;letter-spacing:-.025em}
+.coBars{height:42px;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));align-items:end;gap:3px;margin:12px 0;background:repeating-linear-gradient(to bottom,transparent 0 13px,#ffffff09 13px 14px)}
+.blelab .coBars{height:29px}
+.coBars i{border-radius:2px;display:block;background:var(--signal)}
+.coBars .empty{background:#243444}
+.coBars :is(.timeout,.miss){background:#ffb96f}
+.coBars .error{background:#ff857e}
+.coLab .coFoot{border-top:1px solid #263644;min-height:36px;margin-top:10px;padding-top:5px}
+.coLab [data-export]{font-size:13px;background:none;color:var(--signal);border:none;padding:3px 0}
+.coWarn{color:#ffd090;font-size:13px;margin:4px 0}
+.coDiff{background:#192838;padding:11px 14px;border-radius:10px;margin:13px 0;color:#e6f1ff}
+.coDiff strong{margin-right:11px;color:var(--mint)}
+.coDiff small{display:block;color:var(--muted);font-size:13px}
+.coLab .coBottom,.coLab .coBottom a{font-size:13px}
+.coBottom,.coLab .tryReport{color:var(--muted)}
+.coLab .tryReport{margin-top:9px;text-align:left;font-size:13px;color:#c8d7e9}
+@media (prefers-reduced-motion:no-preference){
+ :root:not([data-still=true]) .coLab .coInput{animation:kitIn .22s ease-out}
+ :root:not([data-still=true]) .coBars i:not(.empty):has(+.empty){animation:coPing .36s ease-out}
+}
+@keyframes coPing{from{opacity:.15;transform:scaleY(.2)}to{opacity:1;transform:scaleY(1)}}
+@container coex (max-width:570px){
+ .coGrid{grid-template-columns:1fr;gap:8px}
+ .coLab .coCard{padding:12px 13px 7px}
+ .coLab .coTop h2{font-size:19px}
+ .coLab button{padding:8px 10px}
+ .coRead{margin:7px 0}
+ .coRead b{font-size:24px}
+ .coBars,.blelab .coBars{height:23px;gap:2px;margin:8px 0}
+ .coLab .coFoot{margin-top:6px;min-height:29px}
+ .coRow,.coLab .coBottom{font-size:12px}
+}
+@media(max-width:650px){
+ .makerTrial.coLab{padding:14px 12px}
+ .coLab .coControls{gap:6px}
+ .coLab .coControls button{font-size:13px;padding-inline:8px}
+ .coLab .coControls button[data-clear]{padding-inline:0}
+ .workshop .topicTabs{display:flex;flex-wrap:wrap;gap:2px}
+ .workshop .topicTabs button{flex:1 0 22%;min-width:max-content;font-size:13px}
+}

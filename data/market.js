@@ -99,6 +99,7 @@
   // Entries after the board, in the original BOM order. A string represents a single stock item.
   // Split combined lines into actual purchases. Weights only allocate an old estimate to missing prices.
   const plans = {
+    blelab:['micro'], wifilab:['micro'],
     esp32: ['led','r330','bread',wires([2]),'micro'],
     s2: ['button','bread',wires([2]),'micro'],
     c2: ['micro'],

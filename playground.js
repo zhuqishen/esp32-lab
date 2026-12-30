@@ -54,6 +54,7 @@ function clearTryout(){
  unmountTry=null
 }
 function tryProject(id,compact=false){
+ if(id==='blelab'||id==='wifilab')return `<section class="makerTrial coLab ${id}" id="radioBench" aria-label="无线共存实测"><div class="tryLabel"><i></i>实测工作台<span>本机分析</span></div><div class="tryHost" tabindex="-1"></div><div class="tryReport" role="status" aria-live="polite"></div></section>`
  return `<section class="makerTrial ${compact?'inShelf':''}" aria-label="${esc(PROJECTS[id].title)}互动模拟">
  <div class="tryLabel"><i></i>网页试玩<span>互动模拟</span></div>
  <div class="tryHost" tabindex="-1"></div>

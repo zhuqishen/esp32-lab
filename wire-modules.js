@@ -1,3 +1,10 @@
+// The model only stages the two client roles. It never opens a radio or measures packets.
+function wireCoexist(id){return id==='blelab'||id==='wifilab'}
+function wireServiceState(s,key){
+ if(s.net.includes(key))return '1/s'
+ if(s.readout==='C')return 'WAIT'
+ return s.readout==='?'?'--':'OFF'
+}
 // Local dimensions in header pitches. Device silkscreens represent one common variant.
 window.wireModule=function(type,label,add,project){
  const size={oled:[10,10],mpu:[8,10],mic:[7,6],res:[6,1.6],led:[3.5,5],key:[4.5,3.5],piezo:[7,7],foil:[3.4,3.4],soil:[5.5,16],encoder:[9,8],sht:[7,6],tof:[7.8,6],reed:[7,5],float:[5,9],lcd:[17,14],pc:[8,6],power:[4.5,5],phone:[4,7],bread:[6.6,5]}
@@ -135,11 +142,13 @@ window.wireModule=function(type,label,add,project){
     if(pc)for(let j=0;j<3;j++)for(let i=0;i<10;i++)box(c,.72+i*.665,4.02+j*.43,.54,.32,'#577189')
    }else mark(c,mid,2,'5 V',ink,.84)
   })
-  if(ph)ports.ble=[mid,1,depth,'蓝牙']
+  if(ph)ports.ble=[mid,wireCoexist(project) ? .12 : 1,depth,wireCoexist(project)?'BLE 订阅':'蓝牙']
   else{
    S(.04,m-.91,1.34,1.82,depth,.23)
    block(.13,m-.72,1.07,1.44,depth+.23,.03,'#1c3448')
    ports.usb=[.28,m,depth+.27,pc?'USB':'5 V USB']
+   // The bundle exporter requests the full port dictionary without a project id.
+   if(pc&&(project==null||wireCoexist(project)))ports.wifi=[mid,.12,depth,'网页 · 经路由器']
   }
  }
  return {w,h,ports}
@@ -163,7 +172,21 @@ function wireDisplay(c,id,s,ms){
  }
  const i=s.index,t=ms/1000
  rect(0,0,128,64,ink)
- if(id==='linkmeter'){
+ if(wireCoexist(id)){
+  const mode=s.readout
+  text('UART 115200',35,8,9);text('MODE '+mode,99,8,10,'#ffcc59')
+  line([[6,16],[122,16]],'#33505d')
+  for(const [key,title,y,color] of [['phone.ble','BLE',29,'#cbafff'],['pc.wifi','HTTP',51,mint]]){
+   const status=wireServiceState(s,key),on=status==='1/s',accent=on?color:'#80969f'
+   text(title,20,y,11,accent)
+   for(let x=39;x<86;x+=7)rect(x,y-1,4,2,accent)
+   if(on){
+    const phase=studio.reduced() ? .5 : (ms%1000)/1000
+    rect(36+(key==='pc.wifi'?1-phase:phase)*47,y-3,6,6,lit,3)
+   }
+   text(status,107,y,11,accent)
+  }
+ }else if(id==='linkmeter'){
   const drops=i===1||i===2,reset=i===3
   text(i===1?'OFFLINE':i===0?'-51 dBm':'-66 dBm',64,11,18)
   text(reset?'AVG -66.0  MIN -66':i===2?'AVG -53.0  MIN -66':'AVG -50.4  MIN -63',64,29,10)
@@ -297,11 +320,19 @@ function wirePoweredPart(c,m,id,s,ms){
  if(type==='pc'&&id!=='fridge')face(.31,.36,w-.62,h*.56,()=>{
   c.fillStyle='#0b1b21';c.fillRect(0,0,128,64)
   c.fillStyle=s.color||'#acede3';c.font='bold 21px Consolas,monospace';c.textAlign='center';c.textBaseline='middle'
-  c.fillText(s.readout,64,32,114)
+  if(wireCoexist(id)){
+   c.fillText('MODE '+s.readout,64,18,112)
+   c.fillStyle=s.net.includes('pc.wifi')?'#83ebd5':'#98adbf'
+   c.fillText('HTTP '+wireServiceState(s,'pc.wifi'),64,45,112)
+  }else c.fillText(s.readout,64,32,114)
  })
  if(type==='phone'){
   c.fillStyle='#b8f6ff';c.textAlign='center';c.textBaseline='middle'
-  c.font='bold .82px Consolas,monospace';c.fillText(s.readout,w/2,h/2,w-.7)
+  c.font='bold .82px Consolas,monospace'
+  if(wireCoexist(id)){
+   c.fillStyle=s.net.includes('phone.ble')?'#cbafff':'#98adbf'
+   c.fillText('BLE',w/2,h/2-.64,w-.7);c.fillText(wireServiceState(s,'phone.ble'),w/2,h/2+.64,w-.7)
+  }else c.fillText(s.readout,w/2,h/2,w-.7)
  }
  const bell=ms%10000
  if(type==='piezo'&&(id==='beat'||(id==='finder'&&!s.index&&ms<15000&&ms%500<250)||(id==='fridge'&&s.index&&(bell<215||bell>=430&&bell<645)))){
